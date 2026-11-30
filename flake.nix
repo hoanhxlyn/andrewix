@@ -8,8 +8,8 @@
       url = "github:hoanhxlyn/aic8800-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    caprine = {
-      url = "https://github.com/bankjaneo/caprine/releases/download/v2.63.5/Caprine-2.63.5-x86_64.AppImage";
+    chatpane = {
+      url = "https://github.com/kristofferR/Chatpane/releases/download/v3.3.1/Chatpane_3.3.1_lin_x64.AppImage";
       flake = false;
     };
     den.url = "github:denful/den";
