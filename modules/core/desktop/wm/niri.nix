@@ -393,6 +393,32 @@
           }
         ];
       };
+
+      # NOTE: fcitx5 state is global (i18n.nix ShareInputState=All); the watcher
+      # re-enables only when leaving an excluded app, so manual toggles elsewhere survive.
+      systemd.user.services.fcitx5-app-watch.Unit.Description = "Deactivate fcitx5 in excluded apps";
+      systemd.user.services.fcitx5-app-watch.Unit.After = ["fcitx5-daemon.service" "graphical-session.target"];
+      systemd.user.services.fcitx5-app-watch.Unit.PartOf = ["niri.service"];
+      systemd.user.services.fcitx5-app-watch.Install.WantedBy = ["graphical-session.target"];
+      systemd.user.services.fcitx5-app-watch.Service.ExecStart = pkgs.writeShellScript "fcitx5-app-watch" ''
+        PATH=${lib.makeBinPath [pkgs.niri-stable config.i18n.inputMethod.package pkgs.gnused]}
+        # NOTE: app-id substring regex; "steam" also covers games (steam_app_*).
+        excluded='steam'
+        last=$(niri msg focused-window 2>/dev/null | sed -n 's/^ *App ID: "\(.*\)"$/\1/p')
+        [[ $last =~ $excluded ]] && [[ $(fcitx5-remote 2>/dev/null) != 1 ]] && fcitx5-remote -c 2>/dev/null
+        while read -r line; do
+          case $line in "Window focus changed: "*) ;; *) continue ;; esac
+          app=$(niri msg focused-window 2>/dev/null | sed -n 's/^ *App ID: "\(.*\)"$/\1/p')
+          if [[ $app =~ $excluded ]]; then
+            [[ $(fcitx5-remote 2>/dev/null) == 1 ]] || fcitx5-remote -c 2>/dev/null
+          elif [[ $last =~ $excluded ]]; then
+            fcitx5-remote -o 2>/dev/null
+          fi
+          last=$app
+        done < <(niri msg event-stream)
+      '';
+      systemd.user.services.fcitx5-app-watch.Service.Restart = "on-failure";
+      systemd.user.services.fcitx5-app-watch.Service.RestartSec = 2;
     };
   };
 }
