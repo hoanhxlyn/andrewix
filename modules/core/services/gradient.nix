@@ -90,11 +90,12 @@
             repository = "https://github.com/hoanhxlyn/andrewix";
             # Workstation closures only: WSL hosts have no disk layout and the
             # installer ISO is not a machine, so nothing ever substitutes them.
-            wildcard =
+            wildcard = [
               "nixosConfigurations.*.config.system.build.toplevel"
-              + ",!nixosConfigurations.home-wsl.config.system.build.toplevel"
-              + ",!nixosConfigurations.work-wsl.config.system.build.toplevel"
-              + ",!nixosConfigurations.iso.config.system.build.toplevel";
+              "!nixosConfigurations.home-wsl.config.system.build.toplevel"
+              "!nixosConfigurations.work-wsl.config.system.build.toplevel"
+              "!nixosConfigurations.iso.config.system.build.toplevel"
+            ];
             triggers = [
               {
                 type = "polling";
