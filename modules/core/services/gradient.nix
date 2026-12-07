@@ -114,7 +114,7 @@
       fileSystems."/data".options = ["nofail"];
       systemd.tmpfiles.rules = ["d /data/gradient 0750 gradient gradient -"];
 
-      services.postgresql.package = pkgs.postgresql_18;
+      services.postgresql.package = pkgs.postgresql_19;
 
       # The module's nginx vhost fronts the UI/API/cache; serve it all on 1998
       # instead of 80. No per-port rule needed: tailscale's openFirewall

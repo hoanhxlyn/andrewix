@@ -58,6 +58,16 @@ vm h=host *args:
 iso:
   nix build .#nixosConfigurations.iso.config.system.build.isoImage
 
+# Homelab update: move the PostgreSQL data directory to the config's major version
+[group('nixos')]
+homelab-update:
+  fish --no-config scripts/homelab-update.fish
+
+# Homelab update: refresh planner statistics after a pg_upgrade
+[group('nixos')]
+homelab-vacuum:
+  fish --no-config scripts/homelab-vacuum.fish
+
 # Update flake inputs (fzf multi-select)
 [group('nixos')]
 update *args:
