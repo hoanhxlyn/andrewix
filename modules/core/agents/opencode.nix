@@ -43,6 +43,13 @@
           };
         };
         default_agent = "plan";
+        model = "opencode-go/minimax-m4";
+        agents = {
+          plan.model = "opencode-go/glm-5.4#high";
+          general.model = "opencode-go/kimi-k3.1-pro#high";
+          explore.model = "opencode-go/deepseek-v4.1-flash";
+          build.model = "opencode-go/glm-5.3-flash";
+        };
         permissions = [
           {
             action = "shell";
