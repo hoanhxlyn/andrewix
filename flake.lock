@@ -88,16 +88,16 @@
         "type": "github"
       }
     },
-    "chatpane": {
+    "caprine": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-61LAwr1doYjmk54p90Sutk0joJ+tJzxoxsbYCxNj1hw=",
+        "narHash": "sha256-PbzScyG12NWNfGm8IU0lzi1AAE7tp6GiS07c9RuHSn0=",
         "type": "file",
-        "url": "https://github.com/kristofferR/Chatpane/releases/download/v3.3.1/Chatpane_3.3.1_lin_x64.AppImage"
+        "url": "https://github.com/bankjaneo/caprine/releases/download/v2.63.8/Caprine-2.63.8-x86_64.AppImage"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/kristofferR/Chatpane/releases/download/v3.3.1/Chatpane_3.3.1_lin_x64.AppImage"
+        "url": "https://github.com/bankjaneo/caprine/releases/download/v2.63.8/Caprine-2.63.8-x86_64.AppImage"
       }
     },
     "crane": {
@@ -872,7 +872,7 @@
     "root": {
       "inputs": {
         "aic8800": "aic8800",
-        "chatpane": "chatpane",
+        "caprine": "caprine",
         "den": "den",
         "disko": "disko",
         "dw-proton": "dw-proton",
