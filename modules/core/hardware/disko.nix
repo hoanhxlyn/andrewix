@@ -141,6 +141,14 @@
       virtualisation.vmVariant = {
         boot.resumeDevice = lib.mkForce "";
         users.users.${user.userName}.initialPassword = "admin123";
+        # Log straight in: no one is around to type the GDM password in a test VM.
+        services.displayManager.autoLogin = {
+          enable = true;
+          user = user.userName;
+        };
+        # 1 GB default OOM-kills GNOME Shell in the VM before GDM shows up.
+        virtualisation.memorySize = 8192;
+        virtualisation.cores = 4;
         virtualisation.qemu.options = [
           "-vga"
           "none"
