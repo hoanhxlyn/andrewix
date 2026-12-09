@@ -17,6 +17,9 @@
     }: {
       programs.mcp.enable = true;
       programs.mcp.servers = {
+        excel.enabled = true;
+        excel.command = "${config.home.homeDirectory}/.bun/bin/excel-mcp-server";
+        excel.env.EXCEL_MCP_PAGING_CELLS_LIMIT = "4000";
         context7.enabled = true;
         context7.url = "https://mcp.context7.com/mcp";
         context7.headers.CONTEXT7_API_KEY = "{env:CONTEXT7_API_KEY}";
@@ -36,6 +39,12 @@
       };
       programs.antigravity-cli.enable = false;
       programs.antigravity-cli.enableMcpIntegration = true;
+
+      home.activation.excelMcp = lib.hm.dag.entryAfter ["writeBoundary"] ''
+        if [ ! -x "${config.home.homeDirectory}/.bun/bin/excel-mcp-server" ]; then
+          ${pkgs.bun}/bin/bun add -g @negokaz/excel-mcp-server
+        fi
+      '';
 
       home.activation.uvTools = let
         uv = lib.getExe' pkgs.uv "uv";
