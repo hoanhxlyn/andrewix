@@ -7,7 +7,10 @@
   }: {
     services.prometheus = {
       enable = true;
-      port = 1208;
+      # Raw API is internal-only: grafana is the only consumer, 1208 stays
+      # the one monitoring port in the browser.
+      listenAddress = "127.0.0.1";
+      port = 1209;
       retentionTime = "180d";
       scrapeConfigs = [
         {
@@ -32,11 +35,11 @@
     systemd.services.prometheus.unitConfig.RequiresMountsFor = "/data";
     systemd.services.prometheus.serviceConfig.StateDirectory = lib.mkForce "";
 
-    # No-login graph view at http://<host>:1209, reachable only over the
+    # No-login graph view at http://andrewix:1208, reachable only over the
     # tailnet (same firewall stance as the SSH rule in homelab.nix).
     services.grafana.enable = true;
     services.grafana.settings.server.http_addr = "0.0.0.0";
-    services.grafana.settings.server.http_port = 1209;
+    services.grafana.settings.server.http_port = 1208;
     services.grafana.settings.analytics.reporting_enabled = false;
     # NOTE: the module demands a secret_key; nothing in the DB is secret
     # (anonymous view-only, unauthenticated datasource), so the legacy
@@ -49,7 +52,7 @@
         name = "Prometheus";
         type = "prometheus";
         uid = "prometheus";
-        url = "http://127.0.0.1:1208";
+        url = "http://127.0.0.1:1209";
         isDefault = true;
       }
     ];
@@ -162,6 +165,6 @@
         });
       }
     ];
-    networking.firewall.interfaces.${config.services.tailscale.interfaceName}.allowedTCPPorts = [1209];
+    networking.firewall.interfaces.${config.services.tailscale.interfaceName}.allowedTCPPorts = [1208];
   };
 }
