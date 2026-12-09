@@ -1,14 +1,23 @@
 {__findFile, ...}: {
   core.desktop = {host, ...}: {
-    includes = [
-      <core.desktop.xserver>
-      <core.desktop.login>
-      <core.desktop.misc>
-      (
-        if host.wm == "hyprland"
-        then <core.desktop.wm.hyprland>
-        else <core.desktop.wm.niri>
-      )
-    ];
+    # GNOME brings its own login (GDM), bar, notifications, launcher, idle and
+    # screenshot handling; Ly conflicts with GDM on `displayManager.job.execCmd`.
+    includes =
+      [
+        <core.desktop.xserver>
+      ]
+      ++ (
+        if host.wm == "gnome"
+        then [<core.desktop.de.gnome>]
+        else [
+          <core.desktop.login>
+          <core.desktop.misc>
+          (
+            if host.wm == "hyprland"
+            then <core.desktop.wm.hyprland>
+            else <core.desktop.wm.niri>
+          )
+        ]
+      );
   };
 }
