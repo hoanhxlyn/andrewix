@@ -11,7 +11,6 @@
       <core.services.sync.keepassxc>
       <core.services.gradient>
       <core.services.tailscale>
-      <core.monitoring>
       <core.locale>
       <core.git>
       <core.agents>
