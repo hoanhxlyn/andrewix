@@ -43,6 +43,11 @@
           "user-theme@gnome-shell-extensions.gcampax.github.com"
         ];
       };
+      # NOTE: stylix's qt target writes this via the HM qt module; without the
+      # override Qt apps load qgnomeplatform 0.8.4, which ships no Qt6 tray
+      # icon (ZapZap, KeePassXC).
+      home.sessionVariables.QT_QPA_PLATFORMTHEME = lib.mkForce "gtk3";
+      systemd.user.sessionVariables.QT_QPA_PLATFORMTHEME = lib.mkForce "gtk3";
     };
     nixos = {
       pkgs,
