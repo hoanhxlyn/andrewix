@@ -40,8 +40,8 @@
           "zen.tabs.show-newtab-vertical" = false;
           "zen.view.show-newtab-button-top" = false;
           "zen.view.compact.enable-at-startup" = false;
-          "zen.view.use-single-toolbar" = false;
-          "zen.view.sidebar-expanded" = false;
+          "zen.view.use-single-toolbar" = true;
+          "zen.view.sidebar-expanded" = true;
           "zen.urlbar.behavior" = "floating-on-type";
           "zen.urlbar.replace-newtab" = false;
           "sidebar.visibility" = "hide-sidebar";
