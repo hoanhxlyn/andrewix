@@ -97,8 +97,11 @@
         emoji = [config.stylix.fonts.emoji.name];
       };
     };
-    homeManager = {
+    homeManager = {lib, ...}: {
       home.pointerCursor.enable = true;
+      # autoEnable would ship the stylix KDE theme package + a Plasma autostart entry
+      # to every host; only the kde aspect opts in.
+      stylix.targets.kde.enable = lib.mkDefault false;
     };
   };
 }

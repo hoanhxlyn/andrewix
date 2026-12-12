@@ -121,7 +121,7 @@ in {
   # Wayland compositor aspect. All stay in the tree; core.desktop includes only the selected
   # one, and the shared helpers (waybar modules, screenshots, focus commands) branch on this.
   wm = mkOption {
-    type = types.enum ["niri" "hyprland" "gnome"];
+    type = types.enum ["niri" "hyprland" "gnome" "kde"];
     default = "niri";
   };
   enableGaming = mkEnableOption "the gaming aspects";
