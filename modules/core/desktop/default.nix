@@ -9,6 +9,8 @@
       ++ (
         if host.wm == "gnome"
         then [<core.desktop.de.gnome>]
+        else if host.wm == "kde"
+        then [<core.desktop.de.kde>]
         else [
           <core.desktop.login>
           <core.desktop.misc>
