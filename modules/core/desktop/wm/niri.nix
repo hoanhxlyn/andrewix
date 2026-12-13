@@ -404,27 +404,48 @@
         ];
       };
 
-      # NOTE: fcitx5 state is global (i18n.nix ShareInputState=All); the watcher
-      # re-enables only when leaving an excluded app, so manual toggles elsewhere survive.
+      # NOTE: fcitx5 core semantics: when active it uses the group default IM
+      # (lotus — a default pointing at the first item is rewritten to the second
+      # one at load), when inactive always the first item (plain keyboard). So
+      # close while an excluded app is focused and, on leave, restore exactly
+      # the pre-entry state: -o only if it was active before. Event-driven for
+      # instant transitions (a late restore corrupts the first Telex word);
+      # the 0.5s timeout re-closes stray trigger activations in-game.
       systemd.user.services.fcitx5-app-watch = lib.mkIf (fcitxExcludedApps != []) {
         Unit.Description = "Deactivate fcitx5 in excluded apps";
         Unit.After = ["fcitx5-daemon.service" "graphical-session.target"];
         Unit.PartOf = ["niri.service"];
         Install.WantedBy = ["graphical-session.target"];
         Service.ExecStart = pkgs.writeShellScript "fcitx5-app-watch" ''
-          PATH=${lib.makeBinPath [pkgs.niri-stable config.i18n.inputMethod.package pkgs.gnused]}
+          PATH=${lib.makeBinPath [pkgs.coreutils pkgs.niri-stable config.i18n.inputMethod.package pkgs.gnused]}
           excluded='${fcitxExcludedRegex}'
-          last=$(niri msg focused-window 2>/dev/null | sed -n 's/^ *App ID: "\(.*\)"$/\1/p')
-          [[ $last =~ $excluded ]] && [[ $(fcitx5-remote 2>/dev/null) != 1 ]] && fcitx5-remote -c 2>/dev/null
-          while read -r line; do
-            case $line in "Window focus changed: "*) ;; *) continue ;; esac
-            app=$(niri msg focused-window 2>/dev/null | sed -n 's/^ *App ID: "\(.*\)"$/\1/p')
+          prev_state=
+          in_game=
+          enforce() {
+            local app state
+            app=$(niri msg focused-window 2>/dev/null) || exit 1
+            app=$(sed -n 's/^ *App ID: "\(.*\)"$/\1/p' <<<"$app")
+            state=$(fcitx5-remote 2>/dev/null)
             if [[ $app =~ $excluded ]]; then
-              [[ $(fcitx5-remote 2>/dev/null) == 1 ]] || fcitx5-remote -c 2>/dev/null
-            elif [[ $last =~ $excluded ]]; then
-              fcitx5-remote -o 2>/dev/null
+              [[ $in_game == 1 ]] || prev_state=$state
+              in_game=1
+              [[ $state == 1 ]] || fcitx5-remote -c 2>/dev/null
+            elif [[ $in_game == 1 ]]; then
+              in_game=
+              [[ $prev_state == 2 ]] && fcitx5-remote -o 2>/dev/null
             fi
-            last=$app
+          }
+          enforce
+          while :; do
+            read -r -t 0.5 line
+            rc=$?
+            if (( rc > 128 )); then
+              enforce
+            elif (( rc == 0 )); then
+              case $line in "Window focus changed: "*) enforce ;; esac
+            else
+              exit 1
+            fi
           done < <(niri msg event-stream)
         '';
         Service.Restart = "on-failure";
