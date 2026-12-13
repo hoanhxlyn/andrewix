@@ -88,6 +88,7 @@
           end = ["tray" "network" "battery" "volume" "bluetooth" "brightness" "control-center"];
         };
         widget.workspaces.show_labels = true;
+        widget.media.hide_when_no_media = true;
         # label shows on hover, not always
         widget.battery.peek = true;
         battery.warning_threshold = 30;
