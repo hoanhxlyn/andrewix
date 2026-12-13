@@ -47,6 +47,30 @@
       fcitxExcludedApps = ["steam_app_3513350" "Client-Win64-Shipping.exe"];
       fcitxExcludedRegex = lib.concatStringsSep "|" (map lib.escapeRegex fcitxExcludedApps);
       # noctalia = cmd: ["noctalia" "msg"] ++ (lib.splitString " " cmd);
+      noctalia = cmd: ["noctalia" "msg"] ++ (lib.splitString " " cmd);
+      # noctalia native panels on the noctalia host, fuzzel menus on plain niri
+      menu = {
+        launcher =
+          if host.wm == "noctalia"
+          then noctalia "panel-toggle launcher"
+          else ["fuzzel"];
+        clipboard =
+          if host.wm == "noctalia"
+          then noctalia "panel-toggle clipboard"
+          else ["fuzzel-clipboard"];
+        hub =
+          if host.wm == "noctalia"
+          then noctalia "panel-toggle control-center"
+          else ["fuzzel-hub"];
+        audio =
+          if host.wm == "noctalia"
+          then noctalia "panel-toggle control-center audio"
+          else ["fuzzel-audio"];
+        power =
+          if host.wm == "noctalia"
+          then noctalia "panel-toggle session"
+          else ["fuzzel-power"];
+      };
       terminalName = host.defaults.terminal;
       browserBin =
         {
@@ -168,7 +192,7 @@
             {
               # App launchers
               "Mod+Space".hotkey-overlay.title = "Launcher";
-              "Mod+Space".action.spawn = ["fuzzel"];
+              "Mod+Space".action.spawn = menu.launcher;
               "Mod+T".hotkey-overlay.title = "Terminal";
               "Mod+T".action.spawn = [terminalName];
               # "Mod+E" = {
@@ -184,15 +208,15 @@
               "Mod+Ctrl+B".hotkey-overlay.title = "Bluetooth";
               "Mod+Ctrl+B".action.spawn = [terminalName "-e" "bluetui"];
               "Mod+Y".hotkey-overlay.title = "Clipboard";
-              "Mod+Y".action.spawn = ["fuzzel-clipboard"];
+              "Mod+Y".action.spawn = menu.clipboard;
               "Mod+Ctrl+Space".hotkey-overlay.title = "Hub";
-              "Mod+Ctrl+Space".action.spawn = ["fuzzel-hub"];
+              "Mod+Ctrl+Space".action.spawn = menu.hub;
               "Mod+A".hotkey-overlay.title = "Audio";
-              "Mod+A".action.spawn = ["fuzzel-audio"];
+              "Mod+A".action.spawn = menu.audio;
               "Mod+E".hotkey-overlay.title = "Emoji";
               "Mod+E".action.spawn = ["fuzzel-emoji"];
               "Mod+X".hotkey-overlay.title = "Power";
-              "Mod+X".action.spawn = ["fuzzel-power"];
+              "Mod+X".action.spawn = menu.power;
               # Window management
               "Mod+Q".hotkey-overlay.title = "Close window";
               "Mod+Q".action = close-window;
@@ -310,6 +334,12 @@
               "Mod+Ctrl+D".action.spawn = ["makoctl" "dismiss"];
               "Mod+Ctrl+N".hotkey-overlay.title = "Toggle DND";
               "Mod+Ctrl+N".action.spawn = ["dnd-toggle"];
+            })
+            (lib.mkIf (host.wm == "noctalia") {
+              "Mod+Ctrl+D".hotkey-overlay.title = "Dismiss Notification";
+              "Mod+Ctrl+D".action.spawn = noctalia "notification-clear-active";
+              "Mod+Ctrl+N".hotkey-overlay.title = "Toggle DND";
+              "Mod+Ctrl+N".action.spawn = noctalia "notification-dnd-toggle";
             })
           ];
         layer-rules = [
