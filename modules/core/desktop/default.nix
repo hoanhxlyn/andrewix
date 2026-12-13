@@ -11,6 +11,13 @@
         then [<core.desktop.de.gnome>]
         else if host.wm == "kde"
         then [<core.desktop.de.kde>]
+        else if host.wm == "noctalia"
+        then [
+          <core.desktop.login>
+          <core.desktop.misc>
+          <core.desktop.wm.niri>
+          <core.desktop.de.noctalia>
+        ]
         else [
           <core.desktop.login>
           <core.desktop.misc>

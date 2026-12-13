@@ -13,8 +13,8 @@
       imports = [
         inputs.noctalia.homeModules.default
       ];
-      programs.noctalia-shell.enable = true;
-      programs.noctalia-shell.settings = {
+      programs.noctalia.enable = true;
+      programs.noctalia.settings = {
         settingsVersion = 0;
         bar = {
           barType = "simple";

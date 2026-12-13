@@ -20,7 +20,12 @@
       ...
     }: {
       xdg.portal.extraPortals = [pkgs.xdg-desktop-portal-termfilechooser];
-      xdg.portal.config.${host.wm}."org.freedesktop.impl.portal.FileChooser" = lib.mkForce ["termfilechooser"];
+      xdg.portal.config.${
+        if host.wm == "noctalia"
+        then "niri"
+        else host.wm
+      }."org.freedesktop.impl.portal.FileChooser" =
+        lib.mkForce ["termfilechooser"];
     };
 
     homeManager = {pkgs, ...}: let
