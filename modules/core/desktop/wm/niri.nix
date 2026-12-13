@@ -6,13 +6,17 @@
   flake-file.inputs.niri.url = "github:epireyn/niri-flake";
 
   core.desktop.wm.niri = {host, ...}: {
-    includes = [
-      <core.desktop.statusbar.waybar>
-      <core.desktop.notification.mako>
-      <core.desktop.menu-launcher.fuzzel>
-      <core.desktop.misc>
-      <core.desktop.screenshot>
-    ];
+    includes =
+      [
+        <core.desktop.menu-launcher.fuzzel>
+        <core.desktop.misc>
+        <core.desktop.screenshot>
+      ]
+      ++ (
+        if host.wm == "noctalia"
+        then []
+        else [<core.desktop.statusbar.waybar> <core.desktop.notification.mako>]
+      );
 
     nixos = {pkgs, ...}: {
       nixpkgs.overlays = [inputs.niri.overlays.niri];
@@ -143,9 +147,9 @@
         };
         prefer-no-csd = true;
 
-        spawn-at-startup = [
-          {command = ["swaybg" "-i" config.stylix.image];}
-        ];
+        spawn-at-startup =
+          lib.optional (host.wm != "noctalia") {command = ["swaybg" "-i" config.stylix.image];}
+          ++ lib.optional (host.wm == "noctalia") {command = ["noctalia"];};
 
         hotkey-overlay.skip-at-startup = true;
         hotkey-overlay.hide-not-bound = true;
@@ -189,10 +193,6 @@
               "Mod+E".action.spawn = ["fuzzel-emoji"];
               "Mod+X".hotkey-overlay.title = "Power";
               "Mod+X".action.spawn = ["fuzzel-power"];
-              "Mod+Ctrl+D".hotkey-overlay.title = "Dismiss Notification";
-              "Mod+Ctrl+D".action.spawn = ["makoctl" "dismiss"];
-              "Mod+Ctrl+N".hotkey-overlay.title = "Toggle DND";
-              "Mod+Ctrl+N".action.spawn = ["dnd-toggle"];
               # Window management
               "Mod+Q".hotkey-overlay.title = "Close window";
               "Mod+Q".action = close-window;
@@ -304,6 +304,12 @@
             (lib.mkIf (host.isLaptop or false) {
               "Mod+G".hotkey-overlay.title = "Battery";
               "Mod+G".action.spawn = ["fuzzel-battery"];
+            })
+            (lib.mkIf (host.wm != "noctalia") {
+              "Mod+Ctrl+D".hotkey-overlay.title = "Dismiss Notification";
+              "Mod+Ctrl+D".action.spawn = ["makoctl" "dismiss"];
+              "Mod+Ctrl+N".hotkey-overlay.title = "Toggle DND";
+              "Mod+Ctrl+N".action.spawn = ["dnd-toggle"];
             })
           ];
         layer-rules = [

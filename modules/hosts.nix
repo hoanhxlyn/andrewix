@@ -79,7 +79,7 @@
       };
     };
     home-pc = mkHost {
-      wm = "kde";
+      wm = "noctalia";
       defaults.terminal = "rio";
       appearance = {
         scheme = "gruvbox-material-dark-medium"; # base16-schemes name
