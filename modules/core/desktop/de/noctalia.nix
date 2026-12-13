@@ -35,7 +35,8 @@
       imports = [inputs.noctalia.homeModules.default];
       programs.noctalia.enable = true;
       # NOTE: noctalia 5.7.0 snake_case schema; keys equal to its defaults are omitted,
-      # stylix's noctalia target covers theme, font, wallpaper and panel opacities.
+      # stylix's noctalia target covers theme, font, wallpaper and panel opacities
+      # (no bar geometry), so thickness/scale/padding/margins live here.
       programs.noctalia.settings = {
         shell = {
           telemetry_enabled = false;
@@ -77,9 +78,14 @@
           margin_edge = 4;
           margin_ends = 4;
           padding = 2;
-          start = ["control-center"];
-          center = ["workspaces"];
-          end = ["tray" "network" "battery" "volume" "bluetooth" "brightness" "clock"];
+          # default 34; waybar was 32
+          thickness = 40;
+          scale = 1.2;
+          capsule = true;
+          capsule_fill = "surface_container";
+          start = ["workspaces" "media"];
+          center = ["clock"];
+          end = ["tray" "network" "battery" "volume" "bluetooth" "brightness" "control-center"];
         };
         widget.workspaces.show_labels = false;
         # label shows on hover, not always
