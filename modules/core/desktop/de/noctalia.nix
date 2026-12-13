@@ -89,6 +89,7 @@
         };
         widget.workspaces.show_labels = true;
         widget.media.hide_when_no_media = true;
+        widget.clock.format = "{:%d/%m %H:%M}";
         # label shows on hover, not always
         widget.battery.peek = true;
         battery.warning_threshold = 30;
