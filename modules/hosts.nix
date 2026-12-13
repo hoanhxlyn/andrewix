@@ -79,7 +79,7 @@
       };
     };
     home-pc = mkHost {
-      wm = "gnome";
+      wm = "kde";
       defaults.terminal = "rio";
       appearance = {
         scheme = "gruvbox-material-dark-medium"; # base16-schemes name
