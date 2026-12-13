@@ -87,7 +87,7 @@
           center = ["clock"];
           end = ["tray" "network" "battery" "volume" "bluetooth" "brightness" "control-center"];
         };
-        widget.workspaces.show_labels = false;
+        widget.workspaces.show_labels = true;
         # label shows on hover, not always
         widget.battery.peek = true;
         battery.warning_threshold = 30;
