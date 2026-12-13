@@ -46,7 +46,7 @@
       # also hit the Steam client and every other game.
       fcitxExcludedApps = ["steam_app_3513350" "Client-Win64-Shipping.exe"];
       fcitxExcludedRegex = lib.concatStringsSep "|" (map lib.escapeRegex fcitxExcludedApps);
-      # noctalia = cmd: ["noctalia-shell" "ipc" "call"] ++ (lib.splitString " " cmd);
+      # noctalia = cmd: ["noctalia" "msg"] ++ (lib.splitString " " cmd);
       terminalName = host.defaults.terminal;
       browserBin =
         {
