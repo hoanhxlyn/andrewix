@@ -186,6 +186,23 @@
         "type": "github"
       }
     },
+    "fcitx5-lotus": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796486735,
+        "narHash": "sha256-p0I+qFVUXJNCxbnO1hh/+4uj/eVES4pt90D3qL2V14Y=",
+        "owner": "LotusInputMethod",
+        "repo": "fcitx5-lotus",
+        "rev": "5e70230114bb95581e6d2b828ce4440125c5ed3d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "LotusInputMethod",
+        "ref": "v7.1.0",
+        "repo": "fcitx5-lotus",
+        "type": "github"
+      }
+    },
     "firefox-gnome-theme": {
       "flake": false,
       "locked": {
@@ -877,6 +894,7 @@
         "den": "den",
         "disko": "disko",
         "dw-proton": "dw-proton",
+        "fcitx5-lotus": "fcitx5-lotus",
         "flake-file": "flake-file",
         "flake-parts": "flake-parts",
         "gradient": "gradient",
