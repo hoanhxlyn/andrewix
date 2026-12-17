@@ -172,16 +172,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1797361375,
-        "narHash": "sha256-XPbQO7TBiKYXezM2WTO65hDJjfW7Z9+gH7Tn6eVftAA=",
+        "lastModified": 1796137637,
+        "narHash": "sha256-e8Pk/zHB3Srjakn1NfGD5mlC2N3K4bg8+iCEpXYGkdM=",
         "owner": "imaviso",
         "repo": "dwproton-flake",
-        "rev": "6b6cf4a55b82d0718d7f28607eea2e8b2aec983d",
+        "rev": "c97bb2e470eabaf41b3f6bfa4174d00ce4a8917b",
         "type": "github"
       },
       "original": {
         "owner": "imaviso",
         "repo": "dwproton-flake",
+        "rev": "c97bb2e470eabaf41b3f6bfa4174d00ce4a8917b",
         "type": "github"
       }
     },

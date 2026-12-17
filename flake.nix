@@ -18,7 +18,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     dw-proton = {
-      url = "github:imaviso/dwproton-flake";
+      url = "github:imaviso/dwproton-flake/c97bb2e470eabaf41b3f6bfa4174d00ce4a8917b";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     flake-file.url = "github:denful/flake-file";
