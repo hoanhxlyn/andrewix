@@ -126,7 +126,7 @@
           prompt_new_tab_name = false;
           hide_tab_bar_when_single_tab = false;
           confirm_close = true;
-          sidebar_collapsed_mode = "hidden"; # hidden | compact
+          sidebar_collapsed_mode = "compact"; # hidden | compact
         };
       };
     };
