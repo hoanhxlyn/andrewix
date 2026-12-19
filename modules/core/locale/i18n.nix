@@ -79,15 +79,18 @@ in {
             W2U = "Non-Start";
             SpellCheck = false;
             UseLotusIcons = false;
-            ShowModeSmooth = true;
+            ShowModeSmooth = false;
             ShowModeSuperSmooth = false;
             ShowModeSurroundingText = false;
             ShowModeEmoji = false;
             ShowModeOff = false;
             # 7.x: Minecraft/Select modes are gone; Preedit/Default are new
             ShowModePreedit = false;
-            ShowModeDefault = false;
+            ShowModeDefault = true;
           };
+          # Empty KeyList section = hotkey disabled.
+          addons.lotus.sections.ModeMenuKey = {};
+          addons.lotus.sections.CycleModeKey = {};
           # fcitx5 stores KeyLists as numbered sub-sections, not flat keys.
           globalOptions."Hotkey/TriggerKeys"."0" = "Control+Shift_L";
           globalOptions."Hotkey/AltTriggerKeys" = {};
