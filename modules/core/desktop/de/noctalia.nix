@@ -122,7 +122,6 @@
               "mouse-logitech"
               "mouse-attackshark"
               "gamepad"
-              "notifications"
               "recorder"
             ]
             ++ (
