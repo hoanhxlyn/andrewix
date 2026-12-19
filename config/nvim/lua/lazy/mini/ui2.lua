@@ -6,18 +6,16 @@ require("vim._core.ui2").enable({
     -- NOTE: a string value becomes the default target, which must be 'cmd' or 'msg';
     -- 'pager' is only valid per kind/trigger (a string "pager" crashes msg_clear()).
     targets = "cmd",
-    cmd = { -- Options related to messages in the cmdline window.
-      height = 0.5, -- Maximum height while expanded for messages beyond 'cmdheight'.
-    },
     dialog = { -- Options related to dialog window.
       height = 0.5, -- Maximum height.
     },
     msg = { -- Options related to msg window.
       height = 0.5, -- Maximum height.
-      timeout = 4000, -- Time a message is visible in the message window.
     },
     pager = { -- Options related to message window.
       height = 1, -- Maximum height.
     },
   },
 })
+-- NOTE: ui2 dropped msg.msg.timeout; timeout now lives in 'messagesopt'.
+vim.o.messagesopt = "hit-enter,history:500,progress:c,timeout:4000,maxheight:50"
