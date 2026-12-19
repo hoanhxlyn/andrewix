@@ -1,4 +1,8 @@
-{inputs, ...}: {
+{
+  inputs,
+  self,
+  ...
+}: {
   flake-file.inputs.noctalia = {
     url = "github:noctalia-dev/noctalia-shell";
     inputs.nixpkgs.follows = "nixpkgs";
@@ -32,9 +36,32 @@
     };
 
     homeManager = {
+      host,
+      pkgs,
+      ...
+    }: let
+      # scripts/waybar/{mouse,gamepad}.sh are bar-agnostic but the noctalia host
+      # excludes <core.desktop.statusbar.waybar>, so wrap them here too
+      mouseScript = pkgs.writeShellApplication {
+        name = "waybar-mouse";
+        runtimeInputs = [
+          pkgs.coreutils
+          inputs.shark-nix.packages.${pkgs.stdenv.hostPlatform.system}.shark-battery
+        ];
+        text = builtins.readFile "${self}/scripts/waybar/mouse.sh";
+      };
+      gamepad = pkgs.writeShellApplication {
+        name = "waybar-gamepad";
+        runtimeInputs = [pkgs.coreutils pkgs.libnotify];
+        text = builtins.readFile "${self}/scripts/waybar/gamepad.sh";
+      };
+    in {
       imports = [inputs.noctalia.homeModules.default];
       programs.noctalia.enable = true;
-      # NOTE: noctalia 5.7.0 snake_case schema; keys equal to its defaults are omitted,
+      # plugin commands on noctalia's PATH: screen_recorder (gpu-screen-recorder,
+      # slurp) and stdout (the shared bar scripts)
+      programs.noctalia.extraPackages = with pkgs; [gpu-screen-recorder slurp mouseScript gamepad];
+      # NOTE: noctalia snake_case schema; keys equal to its defaults are omitted,
       # stylix's noctalia target covers theme, font, wallpaper and panel opacities
       # (no bar geometry), so thickness/scale/padding/margins live here.
       programs.noctalia.settings = {
@@ -83,9 +110,26 @@
           scale = 1.2;
           capsule = true;
           capsule_fill = "surface_container";
-          start = ["workspaces" "media"];
+          start = ["workspaces" "active_window" "media"];
           center = ["clock"];
-          end = ["tray" "network" "battery" "volume" "bluetooth" "brightness" "control-center"];
+          # waybar module order; network is noctalia-only, battery/brightness laptop-only
+          end =
+            [
+              "tray"
+              "privacy"
+              "bluetooth"
+              "network"
+              "mouse-logitech"
+              "mouse-attackshark"
+              "gamepad"
+              "recorder"
+            ]
+            ++ (
+              if host.isLaptop
+              then ["battery" "brightness"]
+              else []
+            )
+            ++ ["cpu" "ram" "volume" "control-center"];
         };
         widget.workspaces.show_labels = true;
         widget.media.hide_when_no_media = true;
@@ -93,6 +137,33 @@
         # label shows on hover, not always
         widget.battery.peek = true;
         battery.warning_threshold = 30;
+        widget.privacy.hide_inactive = true;
+        # waybar showed plain values, not gauges
+        widget.cpu.type = "sysmon";
+        widget.cpu.visualization = "none";
+        widget.ram.type = "sysmon";
+        widget.ram.stat = "ram_pct";
+        widget.ram.visualization = "none";
+        widget.recorder.type = "noctalia/screen_recorder:recorder";
+        widget.mouse-logitech = {
+          type = "tordex/stdout:bar";
+          cmd = "waybar-mouse logitech";
+          json = true;
+          interval = 1;
+        };
+        widget.mouse-attackshark = {
+          type = "tordex/stdout:bar";
+          cmd = "waybar-mouse attackshark";
+          json = true;
+          interval = 1;
+        };
+        widget.gamepad = {
+          type = "tordex/stdout:bar";
+          cmd = "waybar-gamepad";
+          json = true;
+          interval = 2;
+          interval_units = "1";
+        };
         control_center.shortcuts = [
           # the dashboard renders at most 6
           {type = "wifi";}
@@ -107,6 +178,17 @@
         bluetooth.connect_when_enabled = true;
         osd.hide_delay_ms = 2000;
         plugins.auto_update = "none";
+        # NOTE: vendored under config/noctalia/plugins as a path source so the
+        # build-time WARN check can resolve plugin widgets offline
+        plugins.enabled = ["noctalia/screen_recorder" "tordex/stdout"];
+        plugins.source = [
+          {
+            name = "dotfiles";
+            kind = "path";
+            location = "${self}/config/noctalia/plugins";
+          }
+        ];
+        plugin_settings."noctalia/screen_recorder".directory = "~/Videos";
         idle.behavior.lock.enabled = true;
         idle.behavior.lock.timeout = 660;
         idle.behavior.screen-off.enabled = true;
