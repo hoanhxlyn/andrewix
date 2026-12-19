@@ -30,7 +30,8 @@ if [ -n "$ev" ] && [ "$( { timeout 2 cat "$ev" 2>/dev/null || true; } | wc -c )"
 fi
 last=$(cat "$ACTIVE" 2>/dev/null || true)
 if [ -n "$pad" ] && [ -n "$last" ] && [ "$((now - last))" -le 60 ]; then
-  printf '{"text":"󰊗","tooltip":"%s"}\n' "$pad"
+  printf '{"text":"󰊗","tooltip":"%s","tips":[["Controller","%s"]]}\n' "$pad" "$pad"
 else
-  printf '{"text":""}\n'
+  # visible:false hides the widget in noctalia's stdout plugin; waybar ignores it
+  printf '{"text":"","visible":false}\n'
 fi

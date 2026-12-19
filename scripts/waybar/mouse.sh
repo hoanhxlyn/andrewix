@@ -10,7 +10,8 @@ case "$1" in
         break
       fi
     done
-    [ -n "$dir" ] || { printf '{"text":""}\n'; exit 0; }
+    # visible:false hides the widget in noctalia's stdout plugin; waybar ignores it
+    [ -n "$dir" ] || { printf '{"text":"","visible":false}\n'; exit 0; }
     p=$(cat "$dir/capacity" 2>/dev/null || true)
     s=$(cat "$dir/status" 2>/dev/null || true)
     name="Logitech G703"
@@ -18,7 +19,7 @@ case "$1" in
   *)
     # shark-battery exits non-zero when the mouse is asleep: that is "absent", not an error
     p=$(timeout 8 shark-battery 2>/dev/null || true)
-    [ -n "$p" ] || { printf '{"text":""}\n'; exit 0; }
+    [ -n "$p" ] || { printf '{"text":"","visible":false}\n'; exit 0; }
     s=""
     name="ATTACK SHARK X11SE"
     ;;
@@ -27,4 +28,4 @@ suffix=""
 if [ -n "$s" ]; then
   suffix=" ($s)"
 fi
-printf '{"text":"%s %s","tooltip":"%s %s%s"}\n' "$icon" "$p" "$name" "$p" "$suffix"
+printf '{"text":"%s %s","tooltip":"%s %s%s","tips":[["%s","%s%s"]]}\n' "$icon" "$p" "$name" "$p" "$suffix" "$name" "$p" "$suffix"
