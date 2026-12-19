@@ -142,7 +142,7 @@
         widget.cpu.type = "sysmon";
         widget.cpu.visualization = "none";
         widget.ram.type = "sysmon";
-        widget.ram.stat = "ram_used";
+        widget.ram.stat = "ram_pct";
         widget.ram.visualization = "none";
         widget.recorder.type = "noctalia/screen_recorder:recorder";
         widget.mouse-logitech = {
