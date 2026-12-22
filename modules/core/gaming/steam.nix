@@ -5,8 +5,7 @@
 }: {
   # kernel-level ACE anti-cheat only passes under DW-Proton for Wuthering Waves
   flake-file.inputs.dw-proton = {
-    # NOTE: pinned to 11.0-18; 11.0-19 tarball on dawn.wine stalls + resets mid-download
-    url = "github:imaviso/dwproton-flake/c97bb2e470eabaf41b3f6bfa4174d00ce4a8917b";
+    url = "github:imaviso/dwproton-flake";
     inputs.nixpkgs.follows = "nixpkgs";
   };
 
