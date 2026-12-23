@@ -18,7 +18,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     dw-proton = {
-      url = "github:imaviso/dwproton-flake/4135dd4e6542f5590a4f8872c94903c1cdfc0953";
+      url = "github:imaviso/dwproton-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     fcitx5-lotus = {
@@ -61,6 +61,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     niri.url = "github:epireyn/niri-flake";
+    nixithos.url = "github:YoungEscapist/nixithos";
     nixos-wsl = {
       url = "github:nix-community/NixOS-WSL/main";
       inputs.nixpkgs.follows = "nixpkgs";

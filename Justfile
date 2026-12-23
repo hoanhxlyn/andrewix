@@ -58,6 +58,12 @@ vm h=host *args:
 iso:
   nix build .#nixosConfigurations.iso.config.system.build.isoImage
 
+# Build + run the NixithOS (dinit) test VM
+[group('nixos')]
+nixithos-vm:
+  nix build .#nixosConfigurations.nixithos-test.config.system.build.vm
+  ./result/bin/run-*-vm
+
 # Homelab update: move the PostgreSQL data directory to the config's major version
 [group('nixos')]
 homelab-update:
