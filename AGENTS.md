@@ -162,6 +162,7 @@ nix run .#write-flake    # rewrites flake.nix
 7. **Never trust memory.** Verify every factual claim (options, flags, config keys) before assert, use combo: `deepwiki` (source-level) + `context7` (docs) + web search (`exa`). Cross-check between them — they contradict each other; raw source (`curl` + `grep` exact packaged rev) beat any summary.
 8. **No system Python** — machine have no `python`/`python3`. Run Python via `uv run` (e.g. `uv run python script.py`, `uv run --with <pkg> ...`).
 9. **PR/issue body = repo template, verbatim.** Read `.github/pull_request_template.md` or `.github/ISSUE_TEMPLATE/<kind>.yml` *before* running `gh`, copy every heading in order, and tick a checklist box only after running the command it names. `gh` never expand the template, so you write it out yourself — there is no reminder later.
+10. **Never commit or push from `main`.** Work on a feature branch (e.g. `feat/<scope>`), merge via PR.
 
 ## Operational gotchas
 
