@@ -21,6 +21,8 @@
       }).nixos
       ((import "${self}/modules/core/services/sync/sops.nix" {inherit inputs self;})
         .core.services.sync.sops.nixos {user.userName = "andrew";})
+      (import "${self}/modules/core/hardware/sound.nix" {inherit self;})
+        .core.hardware.sound.nixos
       ({modulesPath, ...}: {
         imports = [
           (modulesPath + "/profiles/minimal.nix")
