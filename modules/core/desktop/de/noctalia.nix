@@ -7,6 +7,16 @@
     url = "github:noctalia-dev/noctalia-shell";
     inputs.nixpkgs.follows = "nixpkgs";
   };
+  # plugin registries as flake = false checkouts: path sources keep the offline
+  # WARN check deterministic and updates ride nix flake update
+  flake-file.inputs.official-plugins = {
+    url = "github:noctalia-dev/official-plugins";
+    flake = false;
+  };
+  flake-file.inputs.community-plugins = {
+    url = "github:noctalia-dev/community-plugins";
+    flake = false;
+  };
   core.desktop.de.noctalia = {
     nixos = {
       config,
@@ -55,12 +65,18 @@
         runtimeInputs = [pkgs.coreutils pkgs.libnotify];
         text = builtins.readFile "${self}/scripts/waybar/gamepad.sh";
       };
+      # wallpaper_depth + agent-glow spawn python3 from the shell env; route it
+      # through uv so the machine itself stays python-less
+      python3Uv = pkgs.writeShellScriptBin "python3" ''
+        exec ${pkgs.uv}/bin/uv run --no-project python "$@"
+      '';
     in {
       imports = [inputs.noctalia.homeModules.default];
       programs.noctalia.enable = true;
       # plugin commands on noctalia's PATH: screen_recorder (gpu-screen-recorder,
       # slurp) and stdout (the shared bar scripts)
-      programs.noctalia.extraPackages = with pkgs; [gpu-screen-recorder slurp mouseScript gamepad];
+      # let bindings shadow `with`, so python3Uv resolves to the shim, not pkgs
+      programs.noctalia.extraPackages = with pkgs; [gpu-screen-recorder slurp mouseScript gamepad python3Uv];
       # NOTE: noctalia snake_case schema; keys equal to its defaults are omitted,
       # stylix's noctalia target covers theme, font, wallpaper and panel opacities
       # (no bar geometry), so thickness/scale/padding/margins live here.
@@ -70,6 +86,9 @@
           polkit_agent = true;
           avatar_path = "~/Pictures/Camera/avatar.jpg";
           screen_corners.enabled = true;
+          corner_radius_scale = 1.5;
+          panel.transparency_mode = "glass";
+          greeter_sync.auto_sync = true;
           panel.open_near_click_control_center = true;
           # replaces the default action list wholesale, so all five are re-declared
           session.actions = [
@@ -123,6 +142,9 @@
               "mouse-attackshark"
               "gamepad"
               "recorder"
+              "opencode"
+              "agent-glow"
+              "wallpaper-depth"
             ]
             ++ (
               if host.isLaptop
@@ -145,6 +167,9 @@
         widget.ram.stat = "ram_pct";
         widget.ram.visualization = "none";
         widget.recorder.type = "noctalia/screen_recorder:recorder";
+        widget.opencode.type = "weinguyen/opencode-companion:widget";
+        widget.agent-glow.type = "fel/agent-glow:indicator";
+        widget.wallpaper-depth.type = "noctalia/wallpaper_depth:bar";
         widget.mouse-logitech = {
           type = "tordex/stdout:bar";
           cmd = "waybar-mouse logitech";
@@ -177,15 +202,33 @@
         weather.enabled = true;
         bluetooth.connect_when_enabled = true;
         osd.hide_delay_ms = 2000;
+        backdrop.enabled = true;
+        lockscreen.blur_intensity = 0.75;
         plugins.auto_update = "none";
-        # NOTE: vendored under config/noctalia/plugins as a path source so the
-        # build-time WARN check can resolve plugin widgets offline
-        plugins.enabled = ["noctalia/screen_recorder" "tordex/stdout"];
+        # NOTE: registry checkouts are flake = false inputs; path sources keep the
+        # build-time WARN check offline and updates ride nix flake update
+        plugins.enabled = [
+          "noctalia/screen_recorder"
+          "tordex/stdout"
+          "noctalia/wallpaper_depth"
+          "weinguyen/opencode-companion"
+          "fel/agent-glow"
+        ];
         plugins.source = [
           {
             name = "dotfiles";
             kind = "path";
             location = "${self}/config/noctalia/plugins";
+          }
+          {
+            name = "official";
+            kind = "path";
+            location = "${inputs.official-plugins}";
+          }
+          {
+            name = "community";
+            kind = "path";
+            location = "${inputs.community-plugins}";
           }
         ];
         plugin_settings."noctalia/screen_recorder".directory = "~/Videos";

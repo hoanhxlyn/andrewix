@@ -80,6 +80,7 @@
     };
     home-pc = mkHost {
       wm = "noctalia";
+      login = "noctalia-greeter";
       defaults.terminal = "rio";
       appearance = {
         scheme = "gruvbox-material-dark-medium"; # base16-schemes name
