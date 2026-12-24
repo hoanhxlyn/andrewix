@@ -161,7 +161,7 @@ nix run .#write-flake    # rewrites flake.nix
 6. **Tools installed via Nix** (`modules/core/`) — no pre-commit hooks.
 7. **Never trust memory.** Verify every factual claim (options, flags, config keys) before assert, use combo: `deepwiki` (source-level) + `context7` (docs) + web search (`exa`). Cross-check between them — they contradict each other; raw source (`curl` + `grep` exact packaged rev) beat any summary.
 8. **No system Python** — machine have no `python`/`python3`. Run Python via `uv run` (e.g. `uv run python script.py`, `uv run --with <pkg> ...`).
-9. **PR/issue body = repo template, verbatim.** Read `.github/pull_request_template.md` or `.github/ISSUE_TEMPLATE/<kind>.yml` *before* running `gh`, copy every heading in order, and tick a checklist box only after running the command it names. `gh` never expand the template, so you write it out yourself — there is no reminder later.
+9. **PR/issue body = repo template, verbatim.** Read `.github/pull_request_template.md` or `.github/ISSUE_TEMPLATE/<kind>.yml` *before* running `gh`, copy every heading in order, and tick a checklist box only after running the command it names. `gh` never expand the template, so you write it out yourself — there is no reminder later. It also ignores the template's `labels`/`type` front matter: pass `--label` and `--type` from that front matter on `gh issue create` (e.g. `--label enhancement --type Feature`), or fix up with `gh issue edit` right after.
 
 ## Operational gotchas
 

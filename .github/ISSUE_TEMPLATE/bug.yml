@@ -1,6 +1,7 @@
 name: Bug report
 description: Something broke — build failure, misbehaving service, wrong hardware behaviour.
 labels: ["bug"]
+type: Bug
 body:
   - type: dropdown
     id: host
