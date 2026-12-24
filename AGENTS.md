@@ -92,6 +92,7 @@ Aspects come from facts, **never from hostname**: hardware aspects in `modules/c
 - **Composition:** `den.aspects.<name>.includes` with angle-bracket imports (`<core/sound>`, `<core/editor/nvf>`,
   `<workstation>`). Compose with `includes`, **not** `imports`, in this repo.
 - **No dead top-level args.** Module need nothing from module system → write bare attrset (`{ core.x = ...; }`). Only take args actually used (`{__findFile, ...}:`, `{lib, inputs, self, ...}:`). Same for aspect's `nixos`/`homeManager` fn — omit fn wrapper when no args used.
+- **Branches:** git-flow prefixes (`feat/`, `fix/`, `refactor/`, `chore/`, `docs/`, `test/`, `perf/`) + kebab slug, e.g. `feat/noctalia-looks`.
 - **Files:** `kebab-case.nix`, **options:** `camelCase`.
 - **No relative-path imports.** Take `{self, ...}` and use `import "${self}/modules/_lib/foo.nix"`. **Exception:** `hosts.nix`, `schema.nix` and `_lib/mk-host.nix` run while flake outputs being computed, so `${self}` there = infinite recursion — those three use relative imports.
 - **Underscore dirs = not aspects.** `_nvf/`, `_nwm/`, `_lib/` path-imported, **not** auto-discovered. Split big aspect into `_<name>/*.nix` sub-configs and `import "${self}/..."` them from aspect file (see `modules/core/editor/nwm.nix`).
