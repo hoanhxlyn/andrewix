@@ -7,12 +7,8 @@
     url = "github:noctalia-dev/noctalia-shell";
     inputs.nixpkgs.follows = "nixpkgs";
   };
-  # plugin registries as flake = false checkouts: path sources keep the offline
+  # plugin registry as a flake = false checkout: path source keeps the offline
   # WARN check deterministic and updates ride nix flake update
-  flake-file.inputs.official-plugins = {
-    url = "github:noctalia-dev/official-plugins";
-    flake = false;
-  };
   flake-file.inputs.community-plugins = {
     url = "github:noctalia-dev/community-plugins";
     flake = false;
@@ -65,8 +61,8 @@
         runtimeInputs = [pkgs.coreutils pkgs.libnotify];
         text = builtins.readFile "${self}/scripts/waybar/gamepad.sh";
       };
-      # wallpaper_depth + agent-glow spawn python3 from the shell env; route it
-      # through uv so the machine itself stays python-less
+      # agent-glow spawns python3 from the shell env; route it through uv so
+      # the machine itself stays python-less
       python3Uv = pkgs.writeShellScriptBin "python3" ''
         exec ${pkgs.uv}/bin/uv run --no-project python "$@"
       '';
@@ -144,7 +140,6 @@
               "recorder"
               "opencode"
               "agent-glow"
-              "wallpaper-depth"
             ]
             ++ (
               if host.isLaptop
@@ -169,7 +164,6 @@
         widget.recorder.type = "noctalia/screen_recorder:recorder";
         widget.opencode.type = "weinguyen/opencode-companion:widget";
         widget.agent-glow.type = "fel/agent-glow:indicator";
-        widget.wallpaper-depth.type = "noctalia/wallpaper_depth:bar";
         widget.mouse-logitech = {
           type = "tordex/stdout:bar";
           cmd = "waybar-mouse logitech";
@@ -205,12 +199,11 @@
         backdrop.enabled = true;
         lockscreen.blur_intensity = 0.75;
         plugins.auto_update = "none";
-        # NOTE: registry checkouts are flake = false inputs; path sources keep the
+        # NOTE: registry checkout is a flake = false input; path source keeps the
         # build-time WARN check offline and updates ride nix flake update
         plugins.enabled = [
           "noctalia/screen_recorder"
           "tordex/stdout"
-          "noctalia/wallpaper_depth"
           "weinguyen/opencode-companion"
           "fel/agent-glow"
         ];
@@ -219,11 +212,6 @@
             name = "dotfiles";
             kind = "path";
             location = "${self}/config/noctalia/plugins";
-          }
-          {
-            name = "official";
-            kind = "path";
-            location = "${inputs.official-plugins}";
           }
           {
             name = "community";

@@ -906,22 +906,6 @@
         "type": "github"
       }
     },
-    "official-plugins": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1798023243,
-        "narHash": "sha256-YusIGAgoCIaLmRJ54q4bW4uJXnNrUALJ0D95wdgw9Hw=",
-        "owner": "noctalia-dev",
-        "repo": "official-plugins",
-        "rev": "0f2a361af7d3e9fc3f7c23215ac7df2cfbcf9196",
-        "type": "github"
-      },
-      "original": {
-        "owner": "noctalia-dev",
-        "repo": "official-plugins",
-        "type": "github"
-      }
-    },
     "omp-yazi": {
       "flake": false,
       "locked": {
@@ -965,7 +949,6 @@
         "noctalia-greeter": "noctalia-greeter",
         "nvf": "nvf",
         "nwm": "nwm",
-        "official-plugins": "official-plugins",
         "omp-yazi": "omp-yazi",
         "shark-nix": "shark-nix",
         "sops-nix": "sops-nix",
