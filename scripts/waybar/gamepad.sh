@@ -29,8 +29,13 @@ if [ -n "$ev" ] && [ "$( { timeout 2 cat "$ev" 2>/dev/null || true; } | wc -c )"
   printf '%s' "$now" > "$ACTIVE"
 fi
 last=$(cat "$ACTIVE" 2>/dev/null || true)
+# NOTE: arg 1 "noctalia" moves the icon into the stdout plugin's glyph field
+# (tabler name), else the plugin prepends its own default glyph to ours
+glyph=""
+icon="󰊗"
+[ "$1" = noctalia ] && glyph="device-gamepad-2" && icon=""
 if [ -n "$pad" ] && [ -n "$last" ] && [ "$((now - last))" -le 60 ]; then
-  printf '{"text":"󰊗","tooltip":"%s","tips":[["Controller","%s"]]}\n' "$pad" "$pad"
+  printf '{"glyph":"%s","text":"%s","tooltip":"%s","tips":[["Controller","%s"]]}\n' "$glyph" "$icon" "$pad" "$pad"
 else
   # visible:false hides the widget in noctalia's stdout plugin; waybar ignores it
   printf '{"text":"","visible":false}\n'

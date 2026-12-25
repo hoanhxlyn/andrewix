@@ -350,6 +350,14 @@
             ];
             background-effect.blur = true;
           }
+          # noctalia publishes its own blur; xray off samples windows behind
+          # instead of the wallpaper so glass surfaces look right
+          {
+            matches = [
+              {namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd)$";}
+            ];
+            background-effect.xray = false;
+          }
         ];
         window-rules = [
           {

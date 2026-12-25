@@ -1,6 +1,10 @@
 # Mice have no BlueZ-like source: the G703 shows up as a kernel hidpp battery, the
 # ATTACK SHARK has to be asked over its dongle. Hidden (empty text) when absent.
-icon="󰍽"
+icon="󰍽 "
+# NOTE: arg 2 "noctalia" moves the icon into the stdout plugin's glyph field
+# (tabler name), else the plugin prepends its own default glyph to ours
+glyph=""
+[ "$2" = noctalia ] && glyph="mouse" && icon=""
 case "$1" in
   logitech)
     dir=""
@@ -28,4 +32,4 @@ suffix=""
 if [ -n "$s" ]; then
   suffix=" ($s)"
 fi
-printf '{"text":"%s %s","tooltip":"%s %s%s","tips":[["%s","%s%s"]]}\n' "$icon" "$p" "$name" "$p" "$suffix" "$name" "$p" "$suffix"
+printf '{"glyph":"%s","text":"%s","tooltip":"%s %s%s","tips":[["%s","%s%s"]]}\n' "$glyph" "$icon$p" "$name" "$p" "$suffix" "$name" "$p" "$suffix"

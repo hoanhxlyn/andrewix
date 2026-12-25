@@ -12,13 +12,17 @@
       url = "https://github.com/bankjaneo/caprine/releases/download/v2.63.8/Caprine-2.63.8-x86_64.AppImage";
       flake = false;
     };
+    community-plugins = {
+      url = "github:noctalia-dev/community-plugins";
+      flake = false;
+    };
     den.url = "github:denful/den";
     disko = {
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     dw-proton = {
-      url = "github:imaviso/dwproton-flake/4135dd4e6542f5590a4f8872c94903c1cdfc0953";
+      url = "github:imaviso/dwproton-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     fcitx5-lotus = {
@@ -68,6 +72,10 @@
     nixpkgs.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
     noctalia = {
       url = "github:noctalia-dev/noctalia-shell";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    noctalia-greeter = {
+      url = "github:noctalia-dev/noctalia-greeter";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nvf.url = "github:notashelf/nvf";

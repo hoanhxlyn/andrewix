@@ -100,6 +100,22 @@
         "url": "https://github.com/bankjaneo/caprine/releases/download/v2.63.8/Caprine-2.63.8-x86_64.AppImage"
       }
     },
+    "community-plugins": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797431404,
+        "narHash": "sha256-cJDeFpjLFszUTJ5JPPT2T3RWjtG10Vxiuc1Yy/8shgM=",
+        "owner": "noctalia-dev",
+        "repo": "community-plugins",
+        "rev": "2aa247e8fcfee57e520048e02eca3e33dfebfe67",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "community-plugins",
+        "type": "github"
+      }
+    },
     "crane": {
       "locked": {
         "lastModified": 1796168165,
@@ -182,7 +198,6 @@
       "original": {
         "owner": "imaviso",
         "repo": "dwproton-flake",
-        "rev": "4135dd4e6542f5590a4f8872c94903c1cdfc0953",
         "type": "github"
       }
     },
@@ -806,6 +821,26 @@
         "type": "github"
       }
     },
+    "noctalia-greeter": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797780134,
+        "narHash": "sha256-W7EixTe7GptqMV0+faLXO8KCK8kzVmZEnQqRf5jWvcY=",
+        "owner": "noctalia-dev",
+        "repo": "noctalia-greeter",
+        "rev": "35e91145e3b5fe349024d955d279f7dfa859550c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "noctalia-greeter",
+        "type": "github"
+      }
+    },
     "nur": {
       "inputs": {
         "flake-parts": [
@@ -891,6 +926,7 @@
       "inputs": {
         "aic8800": "aic8800",
         "caprine": "caprine",
+        "community-plugins": "community-plugins",
         "den": "den",
         "disko": "disko",
         "dw-proton": "dw-proton",
@@ -910,6 +946,7 @@
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs_3",
         "noctalia": "noctalia",
+        "noctalia-greeter": "noctalia-greeter",
         "nvf": "nvf",
         "nwm": "nwm",
         "omp-yazi": "omp-yazi",
