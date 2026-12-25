@@ -127,26 +127,30 @@
           capsule_fill = "surface_container";
           start = ["workspaces" "active_window" "media"];
           center = ["clock"];
-          # waybar module order; network is noctalia-only, battery/brightness laptop-only
+          # waybar module order; battery/brightness laptop-only
           end =
             [
               "tray"
               "privacy"
               "bluetooth"
-              "network"
               "mouse-logitech"
               "mouse-attackshark"
               "gamepad"
               "recorder"
-              "opencode"
-              "agent-glow"
             ]
             ++ (
               if host.isLaptop
               then ["battery" "brightness"]
               else []
             )
-            ++ ["cpu" "ram" "volume" "control-center"];
+            ++ ["group:cpu-ram" "volume" "control-center"];
+          # cpu and ram share one capsule instead of two pills
+          capsule_group = [
+            {
+              id = "cpu-ram";
+              members = ["cpu" "ram"];
+            }
+          ];
         };
         widget.workspaces.show_labels = true;
         widget.media.hide_when_no_media = true;
@@ -162,8 +166,6 @@
         widget.ram.stat = "ram_pct";
         widget.ram.visualization = "none";
         widget.recorder.type = "noctalia/screen_recorder:recorder";
-        widget.opencode.type = "weinguyen/opencode-companion:widget";
-        widget.agent-glow.type = "fel/agent-glow:indicator";
         widget.mouse-logitech = {
           type = "tordex/stdout:bar";
           cmd = "waybar-mouse logitech noctalia";
@@ -204,8 +206,6 @@
         plugins.enabled = [
           "noctalia/screen_recorder"
           "tordex/stdout"
-          "weinguyen/opencode-companion"
-          "fel/agent-glow"
         ];
         plugins.source = [
           {
