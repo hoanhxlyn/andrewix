@@ -166,19 +166,19 @@
         widget.agent-glow.type = "fel/agent-glow:indicator";
         widget.mouse-logitech = {
           type = "tordex/stdout:bar";
-          cmd = "waybar-mouse logitech";
+          cmd = "waybar-mouse logitech noctalia";
           json = true;
           interval = 1;
         };
         widget.mouse-attackshark = {
           type = "tordex/stdout:bar";
-          cmd = "waybar-mouse attackshark";
+          cmd = "waybar-mouse attackshark noctalia";
           json = true;
           interval = 1;
         };
         widget.gamepad = {
           type = "tordex/stdout:bar";
-          cmd = "waybar-gamepad";
+          cmd = "waybar-gamepad noctalia";
           json = true;
           interval = 2;
           interval_units = "1";
@@ -220,6 +220,7 @@
           }
         ];
         plugin_settings."noctalia/screen_recorder".directory = "~/Videos";
+        plugin_settings."noctalia/screen_recorder".hide_inactive = true;
         idle.behavior.lock.enabled = true;
         idle.behavior.lock.timeout = 660;
         idle.behavior.screen-off.enabled = true;
