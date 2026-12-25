@@ -117,14 +117,25 @@
           ];
         };
         bar.main = {
-          margin_edge = 4;
-          margin_ends = 4;
+          # glass look: full-width edge-attached bar, translucent, flat top /
+          # rounded bottom (concave_edge_corners default applies at margin_edge 0)
+          margin_edge = 0;
+          margin_ends = 0;
           padding = 2;
           # default 34; waybar was 32
           thickness = 40;
           scale = 1.2;
+          # glass: translucent bar + blurred windows behind (niri xray rule)
+          background_opacity = 0.6;
+          shadow = false;
+          radius_top_left = 0;
+          radius_top_right = 0;
+          radius_bottom_left = 14;
+          radius_bottom_right = 14;
           capsule = true;
           capsule_fill = "surface_container";
+          capsule_opacity = 0.6;
+          capsule_radius = 4.0;
           start = ["workspaces" "active_window" "media"];
           center = ["clock"];
           # waybar module order; battery/brightness laptop-only
