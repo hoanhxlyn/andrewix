@@ -38,8 +38,6 @@
     schema.user.classes = lib.mkDefault ["homeManager"];
   };
   perSystem = {pkgs, ...}: let
-    # flake.nix is a hand-owned shim now; the generated-flake check can't apply
-    checks.check-flake-file = pkgs.runCommand "check-flake-file-skip" {} "touch $out";
     # NOTE: a subpath of inputs.self drags the whole dirty-tree store path into the
     # derivation; pinning to content keeps unrelated edits from rebuilding the crate.
     attr-style-src = builtins.path {
@@ -62,6 +60,8 @@
       npins
     ];
   in {
+    # flake.nix is a hand-owned shim now; the generated-flake check can't apply
+    checks.check-flake-file = pkgs.runCommand "check-flake-file-skip" {} "touch $out";
     packages = den.lib.nh.denPackages {fromFlake = true;} pkgs // {inherit attr-style;};
     devShells.default = pkgs.mkShell {
       packages = devPackages;
