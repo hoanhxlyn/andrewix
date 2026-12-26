@@ -9,6 +9,7 @@
     isWsl = osConfig.wsl.enable or false;
   in {
     home.file.".config/opencode/commands/gh.md".source = "${self}/config/opencode/gh.md";
+    home.file.".config/opencode/instructions".source = "${self}/config/opencode/instructions";
 
     home.activation.opencodeCliSeed = lib.hm.dag.entryAfter ["linkGeneration"] ''
       if [ ! -e "$HOME/.config/opencode/cli.json" ]; then
@@ -43,6 +44,7 @@
           };
         };
         default_agent = "plan";
+        instructions = ["~/.config/opencode/instructions/*.md"];
         model = "opencode-go/minimax-m4";
         agents = {
           plan.model = "opencode-go/glm-5.4#high";
