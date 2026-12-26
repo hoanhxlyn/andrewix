@@ -1,6 +1,6 @@
 # NOTE: pkgs.caprine is dead upstream — Meta retired messenger.com 04/2026
 # (redirect to facebook.com/messages); use the active fork bankjaneo/caprine.
-# Bump `version` below, then `nix run .#write-flake && nix flake update caprine`
+# Bump `version` below, then `nix run .#write-lock`
 # — the lock records the asset's hash itself, nothing to paste.
 {inputs, ...}: let
   version = "2.63.8";

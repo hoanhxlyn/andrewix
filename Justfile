@@ -15,7 +15,7 @@ fmt:
 [group('validate')]
 lint:
   statix check
-  deadnix --no-underscore --fail
+  deadnix --no-underscore --fail --exclude npins/
   just comments
 
 # Reject invented comment markers: use TODO:/NOTE:/README: (AGENTS.md)

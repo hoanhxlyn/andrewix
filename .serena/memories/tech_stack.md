@@ -1,6 +1,6 @@
 # Tech stack
 
-- NixOS + Home Manager via flake-parts; vic/den dendritic framework; vic/import-tree module auto-discovery; nixos-26.05 pins in flake.lock.
+- NixOS + Home Manager via flake-parts; vic/den dendritic framework; vic/import-tree module auto-discovery; inputs locked in npins/sources.json (npins + with-inputs, no flake.lock).
 - Formatter: alejandra (2-space, <=100 cols) plus nix run .#attr-style (dotted-path rewrite, Rust sources in scripts/attr-style).
 - Lint: statix, deadnix --no-underscore, custom comment-marker grep — all behind just lint.
 - Secrets: sops-nix, shared age key at ~/.config/sops-nix/keys.txt per host.

@@ -19,8 +19,6 @@
   sops-nix.inputs.nixpkgs.follows = "nixpkgs";
   stylix.inputs.nixpkgs.follows = "nixpkgs";
   tokyonight-wallpapers.inputs.nixpkgs.follows = "nixpkgs";
-  zen-browser.inputs = {
-    home-manager.follows = "home-manager";
-    nixpkgs.follows = "nixpkgs";
-  };
+  zen-browser.inputs.home-manager.follows = "home-manager";
+  zen-browser.inputs.nixpkgs.follows = "nixpkgs";
 }

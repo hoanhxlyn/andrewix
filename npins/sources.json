@@ -33,7 +33,7 @@
         "owner": "tomyun",
         "repo": "base16-fish"
       },
-      "branch": "main",
+      "branch": "master",
       "submodules": false,
       "revision": "86cbea4dca62e08fb7fd83a70e96472f92574782",
       "url": "https://github.com/tomyun/base16-fish/archive/86cbea4dca62e08fb7fd83a70e96472f92574782.tar.gz",
@@ -221,7 +221,7 @@
         "owner": "gytis-ivaskevicius",
         "repo": "flake-utils-plus"
       },
-      "branch": "main",
+      "branch": "master",
       "submodules": false,
       "revision": "3542fe9126dc492e53ddd252bb0260fe035f2c0f",
       "url": "https://github.com/gytis-ivaskevicius/flake-utils-plus/archive/3542fe9126dc492e53ddd252bb0260fe035f2c0f.tar.gz",
@@ -410,7 +410,8 @@
       "submodules": false,
       "revision": "8ed0da44d974c32c6877d2f4630c314da0717ecb",
       "url": "https://github.com/niri-wm/niri/archive/8ed0da44d974c32c6877d2f4630c314da0717ecb.tar.gz",
-      "hash": "sha256-ehSMsSpE+0k8r+2Vseu8kangsYxToZv3vinynsDp9zs="
+      "hash": "sha256-ehSMsSpE+0k8r+2Vseu8kangsYxToZv3vinynsDp9zs=",
+      "frozen": true
     },
     "niri-unstable": {
       "type": "Git",
@@ -729,7 +730,8 @@
       "submodules": false,
       "revision": "b83eab900644e4c7c77982ce3d44cb490f0c5e1d",
       "url": "https://github.com/Supreeeme/xwayland-satellite/archive/b83eab900644e4c7c77982ce3d44cb490f0c5e1d.tar.gz",
-      "hash": "sha256-eFEjCCniMCKeWU0PcZNv+tDYe08SLFPjRplyPY8OFt4="
+      "hash": "sha256-eFEjCCniMCKeWU0PcZNv+tDYe08SLFPjRplyPY8OFt4=",
+      "frozen": true
     },
     "xwayland-satellite-unstable": {
       "type": "Git",

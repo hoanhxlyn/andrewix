@@ -6,7 +6,7 @@
   version = "7.1.0";
   # NOTE: pkgs.fcitx5-lotus is 6.1.1 (Qt Widgets GUI); 7.x is the upstream QML
   # settings GUI — drop this vendored build once nixpkgs catches up. Bump
-  # `version` below, then `nix run .#write-flake && nix flake update
+  # `version` below, then `nix run .#write-lock
   # fcitx5-lotus` — the lock records the source hash itself, nothing to paste.
   lotusPkg = import "${self}/modules/core/locale/_lotus.nix";
 in {
