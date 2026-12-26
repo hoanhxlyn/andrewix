@@ -83,6 +83,10 @@
       url = "github:BirdeeHub/nix-wrapper-modules";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    official-plugins = {
+      url = "github:noctalia-dev/official-plugins";
+      flake = false;
+    };
     omp-yazi = {
       url = "github:saumyajyoti/omp.yazi";
       flake = false;

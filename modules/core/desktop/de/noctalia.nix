@@ -13,6 +13,10 @@
     url = "github:noctalia-dev/community-plugins";
     flake = false;
   };
+  flake-file.inputs.official-plugins = {
+    url = "github:noctalia-dev/official-plugins";
+    flake = false;
+  };
   core.desktop.de.noctalia = {
     nixos = {
       config,
@@ -220,9 +224,9 @@
         ];
         plugins.source = [
           {
-            name = "dotfiles";
+            name = "official";
             kind = "path";
-            location = "${self}/config/noctalia/plugins";
+            location = "${inputs.official-plugins}";
           }
           {
             name = "community";
