@@ -73,6 +73,26 @@ homelab-vacuum:
 update *args:
   fish --no-config scripts/update.fish {{ args }}
 
+# Preview pin drift without writing the lock
+[group('nixos')]
+look:
+  npins update --dry-run
+
+# Hold a pin at its current rev (npins update skips it)
+[group('nixos')]
+freeze p:
+  npins freeze {{ p }}
+
+# Release a pin held by `just freeze`
+[group('nixos')]
+unfreeze p:
+  npins unfreeze {{ p }}
+
+# Show current pins without evaluating
+[group('nixos')]
+pins:
+  npins show
+
 # System-wide GC, delete old gens
 [group('nixos')]
 gc:

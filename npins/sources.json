@@ -14,20 +14,17 @@
       "hash": "sha256-7LX1PkXZpWAaPRF4ENFEh2Wgxi+gTbCr7y4PMPJLP6M="
     },
     "base16": {
-      "type": "GitRelease",
+      "type": "Git",
       "repository": {
         "type": "GitHub",
         "owner": "SenchoPens",
         "repo": "base16.nix"
       },
-      "pre_releases": false,
-      "version_upper_bound": null,
-      "release_prefix": null,
+      "branch": "main",
       "submodules": false,
-      "version": "v2.2.1",
-      "revision": "633e60754f8a0ddbb20b9b5d5a31729e4cedf548",
-      "url": "https://api.github.com/repos/SenchoPens/base16.nix/tarball/refs/tags/v2.2.1",
-      "hash": "sha256-KXcORItjYJTdEO/BlBd0Uym1Xa3eBu43uvpFiWjJOdY="
+      "revision": "6f25db30fd031b5e4abc4731d538e76c2e268b4e",
+      "url": "https://github.com/SenchoPens/base16.nix/archive/6f25db30fd031b5e4abc4731d538e76c2e268b4e.tar.gz",
+      "hash": "sha256-qIsgj5RJTE4zb3TEvX2hYAOowtt4K7ZXYz/4dQiNXIw="
     },
     "base16-fish": {
       "type": "Git",
@@ -88,52 +85,43 @@
       "hash": "sha256-cJDeFpjLFszUTJ5JPPT2T3RWjtG10Vxiuc1Yy/8shgM="
     },
     "crane": {
-      "type": "GitRelease",
+      "type": "Git",
       "repository": {
         "type": "GitHub",
         "owner": "ipetkov",
         "repo": "crane"
       },
-      "pre_releases": false,
-      "version_upper_bound": null,
-      "release_prefix": null,
+      "branch": "master",
       "submodules": false,
-      "version": "v0.24.0",
-      "revision": "32daa78aa882b7a43c508d1d5a5ad18a7968d731",
-      "url": "https://api.github.com/repos/ipetkov/crane/tarball/refs/tags/v0.24.0",
-      "hash": "sha256-lWhBbBvC05/xwivKBBiM2YNizpmgqCgyOIzomvRuwxs="
+      "revision": "d34be037e76a38deabf3b0e5605781e667f806f0",
+      "url": "https://github.com/ipetkov/crane/archive/d34be037e76a38deabf3b0e5605781e667f806f0.tar.gz",
+      "hash": "sha256-nyuiKlVSUR0uSPxoChkjRiOyr9zib9OAqIDFeCLYntU="
     },
     "den": {
-      "type": "GitRelease",
+      "type": "Git",
       "repository": {
         "type": "GitHub",
         "owner": "denful",
         "repo": "den"
       },
-      "pre_releases": false,
-      "version_upper_bound": null,
-      "release_prefix": null,
+      "branch": "main",
       "submodules": false,
-      "version": "v0.21.0",
-      "revision": "e57f32c11b4caf37611dbd7b215699a7efe1c225",
-      "url": "https://api.github.com/repos/denful/den/tarball/refs/tags/v0.21.0",
-      "hash": "sha256-/bGNvKsAc9g3Zywp/q3qi8twc+caEyt6nmi4BIE5nw0="
+      "revision": "614dec5e4a8633adbc248d909e771a4c097b2380",
+      "url": "https://github.com/denful/den/archive/614dec5e4a8633adbc248d909e771a4c097b2380.tar.gz",
+      "hash": "sha256-xW8PusLOCgb519vA8LCmzI5U3NS48D/7d1Yj8Zi+/hk="
     },
     "disko": {
-      "type": "GitRelease",
+      "type": "Git",
       "repository": {
         "type": "GitHub",
         "owner": "nix-community",
         "repo": "disko"
       },
-      "pre_releases": false,
-      "version_upper_bound": null,
-      "release_prefix": null,
+      "branch": "master",
       "submodules": false,
-      "version": "v1.13.0",
-      "revision": "56ef5e72fec74b993ad0973b2dfa4eadeb48ba41",
-      "url": "https://api.github.com/repos/nix-community/disko/tarball/refs/tags/v1.13.0",
-      "hash": "sha256-CNzzBsRhq7gg4BMBuTDObiWDH/rFYHEuDRVOwCcwXw4="
+      "revision": "2e99380b326b8007a24c3ab27551a9de8c652e1c",
+      "url": "https://github.com/nix-community/disko/archive/2e99380b326b8007a24c3ab27551a9de8c652e1c.tar.gz",
+      "hash": "sha256-XwF3dhY89Ztg4EbR8qpMmMKSh+DkQxdv7xvbB/QtM/w="
     },
     "dw-proton": {
       "type": "Git",
@@ -149,67 +137,55 @@
       "hash": "sha256-jKjzVJeULMMEMJreywQz8IyskBvec1S12oCen7k6zhM="
     },
     "fcitx5-lotus": {
-      "type": "GitRelease",
+      "type": "Git",
       "repository": {
         "type": "GitHub",
         "owner": "LotusInputMethod",
         "repo": "fcitx5-lotus"
       },
-      "pre_releases": false,
-      "version_upper_bound": null,
-      "release_prefix": null,
+      "branch": "main",
       "submodules": false,
-      "version": "v7.1.0",
-      "revision": "5e70230114bb95581e6d2b828ce4440125c5ed3d",
-      "url": "https://api.github.com/repos/LotusInputMethod/fcitx5-lotus/tarball/refs/tags/v7.1.0",
-      "hash": "sha256-p0I+qFVUXJNCxbnO1hh/+4uj/eVES4pt90D3qL2V14Y="
+      "revision": "8f5d1b192450c83b7bad7c67f623c7627c1800e2",
+      "url": "https://github.com/LotusInputMethod/fcitx5-lotus/archive/8f5d1b192450c83b7bad7c67f623c7627c1800e2.tar.gz",
+      "hash": "sha256-9zdxS1U5BukEo9h/iUkgQDbjgA5/Cuak5kZOsYly4Pw="
     },
     "firefox-gnome-theme": {
-      "type": "GitRelease",
+      "type": "Git",
       "repository": {
         "type": "GitHub",
         "owner": "rafaelmardojai",
         "repo": "firefox-gnome-theme"
       },
-      "pre_releases": false,
-      "version_upper_bound": null,
-      "release_prefix": null,
+      "branch": "master",
       "submodules": false,
-      "version": "v157.1",
-      "revision": "6e601878f094b835c376a4db2cd91984d1a21b12",
-      "url": "https://api.github.com/repos/rafaelmardojai/firefox-gnome-theme/tarball/refs/tags/v157.1",
-      "hash": "sha256-mg4JrSm2ym4dXyLeBS7/4/G7aLg0bxssTjEaJXymHrE="
+      "revision": "3df2f8e4ada03d45f98ddd8cdc7e818a20f9af6b",
+      "url": "https://github.com/rafaelmardojai/firefox-gnome-theme/archive/3df2f8e4ada03d45f98ddd8cdc7e818a20f9af6b.tar.gz",
+      "hash": "sha256-ASOzp9iZumxqkUZW3Ta2ElA0Xj2LDvLdviU5fm6rTlM="
     },
     "flake-compat": {
-      "type": "GitRelease",
+      "type": "Git",
       "repository": {
         "type": "GitHub",
         "owner": "edolstra",
         "repo": "flake-compat"
       },
-      "pre_releases": false,
-      "version_upper_bound": null,
-      "release_prefix": null,
+      "branch": "master",
       "submodules": false,
-      "version": "v1.1.0",
-      "revision": "ff81ac966bb2cae68946d5ed5fc4994f96d0ffec",
-      "url": "https://api.github.com/repos/edolstra/flake-compat/tarball/refs/tags/v1.1.0",
-      "hash": "sha256-NeCCThCEP3eCl2l/+27kNNK7QrwZB1IJCrXfrbv5oqU="
+      "revision": "5edf11c44bc78a0d334f6334cdaf7d60d732daab",
+      "url": "https://github.com/edolstra/flake-compat/archive/5edf11c44bc78a0d334f6334cdaf7d60d732daab.tar.gz",
+      "hash": "sha256-vNpUSpF5Nuw8xvDLj2KCwwksIbjua2LZCqhV1LNRDns="
     },
     "flake-file": {
-      "type": "GitRelease",
+      "type": "Git",
       "repository": {
         "type": "GitHub",
         "owner": "denful",
         "repo": "flake-file"
       },
-      "pre_releases": false,
-      "version_upper_bound": null,
-      "release_prefix": null,
+      "branch": "main",
       "submodules": false,
-      "version": "v0.8.0",
       "revision": "14e9d8273253aaa23477b3b2ac039db6922f307a",
-      "url": "https://api.github.com/repos/denful/flake-file/tarball/refs/tags/v0.8.0",
+      "url": "https://github.com/denful/flake-file/archive/14e9d8273253aaa23477b3b2ac039db6922f307a.tar.gz",
       "hash": "sha256-AShOpvtpN9K0AfevWIlV6yjnL6Nb2tUsp4gjPVqs6t8="
     },
     "flake-parts": {
@@ -226,20 +202,17 @@
       "hash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4="
     },
     "flake-utils": {
-      "type": "GitRelease",
+      "type": "Git",
       "repository": {
         "type": "GitHub",
         "owner": "numtide",
         "repo": "flake-utils"
       },
-      "pre_releases": false,
-      "version_upper_bound": null,
-      "release_prefix": null,
+      "branch": "main",
       "submodules": false,
-      "version": "v1.0.0",
-      "revision": "04c1b180862888302ddfb2e3ad9eaa63afc60cf8",
-      "url": "https://api.github.com/repos/numtide/flake-utils/tarball/refs/tags/v1.0.0",
-      "hash": "sha256-gzTw/v1vj4dOVbpBSJX4J0DwUR6LIyXo7/SuuTJp1kM="
+      "revision": "cd489559845d81f673a12885576016c65cbe9363",
+      "url": "https://github.com/numtide/flake-utils/archive/cd489559845d81f673a12885576016c65cbe9363.tar.gz",
+      "hash": "sha256-o7ey9gEilsxaifqJWnBDlYSKbNWYQYtKwDyXeZU2kaU="
     },
     "flake-utils-plus": {
       "type": "Git",
@@ -284,20 +257,17 @@
       "hash": "sha256-RJFlFW8GiMei6oqUGrMkGEvVqOH8U7Q8abc1yK4VKD8="
     },
     "gradient": {
-      "type": "GitRelease",
+      "type": "Git",
       "repository": {
         "type": "GitHub",
         "owner": "wavelens",
         "repo": "gradient"
       },
-      "pre_releases": false,
-      "version_upper_bound": null,
-      "release_prefix": null,
+      "branch": "main",
       "submodules": false,
-      "version": "v2.1.2",
-      "revision": "f3c5d9f930e8500cd0c83fa0e99fd08209c8a439",
-      "url": "https://api.github.com/repos/wavelens/gradient/tarball/refs/tags/v2.1.2",
-      "hash": "sha256-qzLQKFOcMR9WzpyHwIJz9Z+6qc26JgRTAdTfjuXdHWs="
+      "revision": "5c74784e1b1c83cb5b8fae3231529b02a155e71b",
+      "url": "https://github.com/wavelens/gradient/archive/5c74784e1b1c83cb5b8fae3231529b02a155e71b.tar.gz",
+      "hash": "sha256-dkDbqF1P+wVAIcxWNudgsq5zFg2yHsbkbvxnFqasnp4="
     },
     "gruvbox-wallpapers": {
       "type": "Git",
@@ -352,52 +322,43 @@
       "hash": "sha256-yM6W4sQ/zq3zhPxuGWHf+3YWEmdH2kLDiOzrBLToFt4="
     },
     "import-tree": {
-      "type": "GitRelease",
+      "type": "Git",
       "repository": {
         "type": "GitHub",
         "owner": "denful",
         "repo": "import-tree"
       },
-      "pre_releases": false,
-      "version_upper_bound": null,
-      "release_prefix": null,
+      "branch": "main",
       "submodules": false,
-      "version": "v0.3.0",
       "revision": "eb1b52eaecc57f7c136d07ae8a93e724dfecac46",
-      "url": "https://api.github.com/repos/denful/import-tree/tarball/refs/tags/v0.3.0",
+      "url": "https://github.com/denful/import-tree/archive/eb1b52eaecc57f7c136d07ae8a93e724dfecac46.tar.gz",
       "hash": "sha256-ljEMTXP/rH0tOvDzc9gzwww6KcHRPRnEHzd9lK48V7s="
     },
     "ironbar": {
-      "type": "GitRelease",
+      "type": "Git",
       "repository": {
         "type": "GitHub",
         "owner": "JakeStanger",
         "repo": "ironbar"
       },
-      "pre_releases": false,
-      "version_upper_bound": null,
-      "release_prefix": null,
+      "branch": "master",
       "submodules": false,
-      "version": "v0.19.1",
-      "revision": "cac7d684ddc7e26315b4e269b93143ab92c71757",
-      "url": "https://api.github.com/repos/JakeStanger/ironbar/tarball/refs/tags/v0.19.1",
-      "hash": "sha256-JBUpT7eJTRXUe5xLmzDr/MnoFgqyp9LjfI9aY0tWqsg="
+      "revision": "e2ba4134d6f9377978ccbd94dd560d0ba8b88031",
+      "url": "https://github.com/JakeStanger/ironbar/archive/e2ba4134d6f9377978ccbd94dd560d0ba8b88031.tar.gz",
+      "hash": "sha256-gvD/I1dm8uaPWjL1d2xDL7GPAMMHzuA28n1RIVeb0Xk="
     },
     "mini-nvim": {
-      "type": "GitRelease",
+      "type": "Git",
       "repository": {
         "type": "GitHub",
         "owner": "nvim-mini",
         "repo": "mini.nvim"
       },
-      "pre_releases": false,
-      "version_upper_bound": null,
-      "release_prefix": null,
+      "branch": "main",
       "submodules": false,
-      "version": "v0.19.0",
-      "revision": "80d2d163b8bb585a60ff580e86eb5b30ada162de",
-      "url": "https://api.github.com/repos/nvim-mini/mini.nvim/tarball/refs/tags/v0.19.0",
-      "hash": "sha256-gNo7kIfRKtPPrehBPpp+7AV4pojbH+CgcQ0o400aEHk="
+      "revision": "017e1379c5a2670f4556de5354c2b8598976cb5e",
+      "url": "https://github.com/nvim-mini/mini.nvim/archive/017e1379c5a2670f4556de5354c2b8598976cb5e.tar.gz",
+      "hash": "sha256-2/1tUmYmMz2J0dxLU9Hw7RQ/63AMxOvd4wv8armKWU0="
     },
     "mnw": {
       "type": "Git",
@@ -426,52 +387,43 @@
       "hash": "sha256-v0DPPUacSCfdGsdW+XHZ/iJXLpJJ8YBRPKdpLAsLoAs="
     },
     "niri": {
-      "type": "GitRelease",
+      "type": "Git",
       "repository": {
         "type": "GitHub",
         "owner": "epireyn",
         "repo": "niri-flake"
       },
-      "pre_releases": false,
-      "version_upper_bound": null,
-      "release_prefix": null,
+      "branch": "main",
       "submodules": false,
-      "version": "v25.11",
-      "revision": "cd960fbbb758df8b40a2a49356f1e8023d7555b3",
-      "url": "https://api.github.com/repos/epireyn/niri-flake/tarball/refs/tags/v25.11",
-      "hash": "sha256-eGjWscHUUUrF39LBAuub/y/VxxudEIdSGmb6Ay87wwc="
+      "revision": "451a3dd814308ef61b5e269599a1d28648d1fcfb",
+      "url": "https://github.com/epireyn/niri-flake/archive/451a3dd814308ef61b5e269599a1d28648d1fcfb.tar.gz",
+      "hash": "sha256-h8tJr31z13h11NfgP7vgi1nL0iLGle7uZEeGMFEM3AI="
     },
     "niri-stable": {
-      "type": "GitRelease",
+      "type": "Git",
       "repository": {
         "type": "GitHub",
         "owner": "niri-wm",
         "repo": "niri"
       },
-      "pre_releases": false,
-      "version_upper_bound": null,
-      "release_prefix": null,
+      "branch": "master",
       "submodules": false,
-      "version": "v26.04",
-      "revision": "6a0a862b8089accd72a4b7298817c8d76cc26b7b",
-      "url": "https://api.github.com/repos/niri-wm/niri/tarball/refs/tags/v26.04",
+      "revision": "8ed0da44d974c32c6877d2f4630c314da0717ecb",
+      "url": "https://github.com/niri-wm/niri/archive/8ed0da44d974c32c6877d2f4630c314da0717ecb.tar.gz",
       "hash": "sha256-ehSMsSpE+0k8r+2Vseu8kangsYxToZv3vinynsDp9zs="
     },
     "niri-unstable": {
-      "type": "GitRelease",
+      "type": "Git",
       "repository": {
         "type": "GitHub",
         "owner": "niri-wm",
         "repo": "niri"
       },
-      "pre_releases": false,
-      "version_upper_bound": null,
-      "release_prefix": null,
+      "branch": "main",
       "submodules": false,
-      "version": "v26.04",
-      "revision": "6a0a862b8089accd72a4b7298817c8d76cc26b7b",
-      "url": "https://api.github.com/repos/niri-wm/niri/tarball/refs/tags/v26.04",
-      "hash": "sha256-ehSMsSpE+0k8r+2Vseu8kangsYxToZv3vinynsDp9zs="
+      "revision": "d6754e6ceac9fcbb19c7fd573799d457400b2a3e",
+      "url": "https://github.com/niri-wm/niri/archive/d6754e6ceac9fcbb19c7fd573799d457400b2a3e.tar.gz",
+      "hash": "sha256-SQlTKDWJL3cQd9TWQCt2bkCI8V8WsCnc9tdD/CWl3ao="
     },
     "nixos-wsl": {
       "type": "Git",
@@ -507,36 +459,30 @@
       "hash": "sha256-87L3IbZXHiTMm++tTFFuX8MmiGxnsxYRj16TOZ4z6iw="
     },
     "noctalia": {
-      "type": "GitRelease",
+      "type": "Git",
       "repository": {
         "type": "GitHub",
         "owner": "noctalia-dev",
         "repo": "noctalia-shell"
       },
-      "pre_releases": false,
-      "version_upper_bound": null,
-      "release_prefix": null,
+      "branch": "main",
       "submodules": false,
-      "version": "v5.8.0",
-      "revision": "4b6485d0a31e1f42219b09c648424a6c1b4738c4",
-      "url": "https://api.github.com/repos/noctalia-dev/noctalia-shell/tarball/refs/tags/v5.8.0",
-      "hash": "sha256-1Osaq+yF35yA671/SF37JNG2DXWeAKyj2Gpc/7yesyc="
+      "revision": "75567806512148785942533c525e9a6f11d6ee3b",
+      "url": "https://github.com/noctalia-dev/noctalia-shell/archive/75567806512148785942533c525e9a6f11d6ee3b.tar.gz",
+      "hash": "sha256-IZGtjjYusNZOTJduSlwYMMcNYdF+Z9QtldmZjiyylVE="
     },
     "noctalia-greeter": {
-      "type": "GitRelease",
+      "type": "Git",
       "repository": {
         "type": "GitHub",
         "owner": "noctalia-dev",
         "repo": "noctalia-greeter"
       },
-      "pre_releases": false,
-      "version_upper_bound": null,
-      "release_prefix": null,
+      "branch": "main",
       "submodules": false,
-      "version": "v1.7.3",
-      "revision": "0fb83bc3ff616af4d54e451bca67ad1317b302e7",
-      "url": "https://api.github.com/repos/noctalia-dev/noctalia-greeter/tarball/refs/tags/v1.7.3",
-      "hash": "sha256-Q6zDDUanMwSYgIL3VQfwHMN7pnUv/VYac1R3uCHFVYo="
+      "revision": "35e91145e3b5fe349024d955d279f7dfa859550c",
+      "url": "https://github.com/noctalia-dev/noctalia-greeter/archive/35e91145e3b5fe349024d955d279f7dfa859550c.tar.gz",
+      "hash": "sha256-W7EixTe7GptqMV0+faLXO8KCK8kzVmZEnQqRf5jWvcY="
     },
     "nur": {
       "type": "Git",
@@ -552,20 +498,17 @@
       "hash": "sha256-62vicTLXa/F7NC4QzyWRlJJXEeepFHwkj6iJ8cl2V0U="
     },
     "nvf": {
-      "type": "GitRelease",
+      "type": "Git",
       "repository": {
         "type": "GitHub",
         "owner": "notashelf",
         "repo": "nvf"
       },
-      "pre_releases": false,
-      "version_upper_bound": null,
-      "release_prefix": null,
+      "branch": "main",
       "submodules": false,
-      "version": "v26.07",
-      "revision": "bf00895a2e7135ba60155a33a8fbad89f967f24d",
-      "url": "https://api.github.com/repos/notashelf/nvf/tarball/refs/tags/v26.07",
-      "hash": "sha256-Y7YR0TMK+34pCV7PJZNVphIckdga4f9dO4+ORfYpNFk="
+      "revision": "eddbe3036b445226e258c069a79312fe4635b6f6",
+      "url": "https://github.com/notashelf/nvf/archive/eddbe3036b445226e258c069a79312fe4635b6f6.tar.gz",
+      "hash": "sha256-/PgaLvJ+pQE1vzpFeGuCKaWp3Q4vJSiclBrtifpPiHc="
     },
     "nwm": {
       "type": "Git",
@@ -620,20 +563,17 @@
       "hash": "sha256-olsMZ/NaKDXcttQo+8iJ4vf152svGptlim7vTqAO/HQ="
     },
     "snowfall-lib": {
-      "type": "GitRelease",
+      "type": "Git",
       "repository": {
         "type": "GitHub",
         "owner": "snowfallorg",
         "repo": "lib"
       },
-      "pre_releases": false,
-      "version_upper_bound": null,
-      "release_prefix": null,
+      "branch": "main",
       "submodules": false,
-      "version": "v3.0.3",
-      "revision": "b8603298e2a7df9948f0a663868597c64408619f",
-      "url": "https://api.github.com/repos/snowfallorg/lib/tarball/refs/tags/v3.0.3",
-      "hash": "sha256-zCgs8Wp7rdt0tjNUHMUIvi6sIvDoprWIHwvTGq+LMK0="
+      "revision": "6ee3542cb459ca4b038cfe50ceb8797f05cdabad",
+      "url": "https://github.com/snowfallorg/lib/archive/6ee3542cb459ca4b038cfe50ceb8797f05cdabad.tar.gz",
+      "hash": "sha256-4R5WV74NHhPk21ctoPmjL7nQ6txDnoBLwSWULvIw0TY="
     },
     "sops-nix": {
       "type": "Git",
@@ -766,52 +706,43 @@
       "hash": "sha256-UFvZVyWpe+rcRr2m4yi9wSJaiQ37zUyovb7jYHxp+hE="
     },
     "with-inputs": {
-      "type": "GitRelease",
+      "type": "Git",
       "repository": {
         "type": "GitHub",
         "owner": "denful",
         "repo": "with-inputs"
       },
-      "pre_releases": false,
-      "version_upper_bound": null,
-      "release_prefix": null,
+      "branch": "main",
       "submodules": false,
-      "version": "v0.5.0",
-      "revision": "d6d85ae8083fcd0ed60310f497258dd462283112",
-      "url": "https://api.github.com/repos/denful/with-inputs/tarball/refs/tags/v0.5.0",
-      "hash": "sha256-BdLr/TB/Fpta0TUX7WSML3KuHnUSNxDcfazJ7Sbdxc4="
+      "revision": "7c09a78e2b52d7842fb6bc6ff7fe9a83834a59b2",
+      "url": "https://github.com/denful/with-inputs/archive/7c09a78e2b52d7842fb6bc6ff7fe9a83834a59b2.tar.gz",
+      "hash": "sha256-I779d5t/5NmwtjAAxutoONjD9xG1Rn6IPl+BfbWYIDY="
     },
     "xwayland-satellite-stable": {
-      "type": "GitRelease",
+      "type": "Git",
       "repository": {
         "type": "GitHub",
         "owner": "Supreeeme",
         "repo": "xwayland-satellite"
       },
-      "pre_releases": false,
-      "version_upper_bound": null,
-      "release_prefix": null,
+      "branch": "master",
       "submodules": false,
-      "version": "v0.8.3",
-      "revision": "7d22204b40fa1273630a1f29cf49fb3e33a4d2ee",
-      "url": "https://api.github.com/repos/Supreeeme/xwayland-satellite/tarball/refs/tags/v0.8.3",
+      "revision": "b83eab900644e4c7c77982ce3d44cb490f0c5e1d",
+      "url": "https://github.com/Supreeeme/xwayland-satellite/archive/b83eab900644e4c7c77982ce3d44cb490f0c5e1d.tar.gz",
       "hash": "sha256-eFEjCCniMCKeWU0PcZNv+tDYe08SLFPjRplyPY8OFt4="
     },
     "xwayland-satellite-unstable": {
-      "type": "GitRelease",
+      "type": "Git",
       "repository": {
         "type": "GitHub",
         "owner": "Supreeeme",
         "repo": "xwayland-satellite"
       },
-      "pre_releases": false,
-      "version_upper_bound": null,
-      "release_prefix": null,
+      "branch": "main",
       "submodules": false,
-      "version": "v0.8.3",
-      "revision": "7d22204b40fa1273630a1f29cf49fb3e33a4d2ee",
-      "url": "https://api.github.com/repos/Supreeeme/xwayland-satellite/tarball/refs/tags/v0.8.3",
-      "hash": "sha256-eFEjCCniMCKeWU0PcZNv+tDYe08SLFPjRplyPY8OFt4="
+      "revision": "024fb12d91dea0910ab86b8b587e8f61be99231d",
+      "url": "https://github.com/Supreeeme/xwayland-satellite/archive/024fb12d91dea0910ab86b8b587e8f61be99231d.tar.gz",
+      "hash": "sha256-NEM0hh36LeO4aCwId1ImXkFNyww7MeBv8WG5YzN7/88="
     },
     "zen-browser": {
       "type": "Git",

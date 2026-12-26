@@ -57,6 +57,7 @@
       statix
       deadnix
       just
+      npins
     ];
   in {
     packages = den.lib.nh.denPackages {fromFlake = true;} pkgs // {inherit attr-style;};
