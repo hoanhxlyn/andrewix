@@ -8,6 +8,7 @@
   flake-file.inputs = {
     flake-file.url = lib.mkForce "github:denful/flake-file";
     den.url = lib.mkForce "github:denful/den";
+    with-inputs.url = "github:denful/with-inputs";
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -19,6 +20,7 @@
   };
   imports = [
     (inputs.flake-file.flakeModules.dendritic or {})
+    (inputs.flake-file.flakeModules.npins or {})
     (inputs.den.flakeModules.dendritic or {})
   ];
   den = {

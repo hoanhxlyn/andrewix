@@ -956,6 +956,7 @@
         "tokyonight-wallpapers": "tokyonight-wallpapers",
         "walls-catppuccin-mocha": "walls-catppuccin-mocha",
         "waycalix": "waycalix",
+        "with-inputs": "with-inputs",
         "zen-browser": "zen-browser"
       }
     },
@@ -1231,6 +1232,21 @@
       "original": {
         "owner": "hoanhxlyn",
         "repo": "waycalix",
+        "type": "github"
+      }
+    },
+    "with-inputs": {
+      "locked": {
+        "lastModified": 1794556327,
+        "narHash": "sha256-I779d5t/5NmwtjAAxutoONjD9xG1Rn6IPl+BfbWYIDY=",
+        "owner": "denful",
+        "repo": "with-inputs",
+        "rev": "7c09a78e2b52d7842fb6bc6ff7fe9a83834a59b2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "denful",
+        "repo": "with-inputs",
         "type": "github"
       }
     },
