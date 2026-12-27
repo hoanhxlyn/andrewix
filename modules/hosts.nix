@@ -21,6 +21,9 @@
     };
     msi-gf63 = mkHost {
       chassis = "laptop";
+      wm = "cosmic";
+      login = "cosmic-greeter";
+      defaults.terminal = "rio";
       appearance = {
         scheme = "catppuccin-macchiato"; # base16-schemes name
         wallpaper = {

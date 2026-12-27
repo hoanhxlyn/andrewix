@@ -18,6 +18,14 @@
           <core.desktop.wm.niri>
           <core.desktop.de.noctalia>
         ]
+        else if host.wm == "cosmic"
+        then [
+          <core.desktop.login>
+          <core.desktop.misc>
+          <core.desktop.de.cosmic>
+          # niri stays selectable at the greeter as fallback session
+          <core.desktop.wm.niri>
+        ]
         else [
           <core.desktop.login>
           <core.desktop.misc>
