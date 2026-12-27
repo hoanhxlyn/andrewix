@@ -114,7 +114,40 @@
             repeat_rate: ${toString host.input.keyboard.repeatRate},
         )
       '';
+      # numbered workspace pills replace the text Workspaces button (App library
+      # stays reachable via the launcher bind); minimon covers cpu/ram usage
+      panelWings = ''
+        Some((
+            [
+                "io.github.crocodile.cosmic-ext-applet-workspace-icons",
+            ],
+            [
+                "io.github.cosmic_utils.minimon-applet",
+                "com.system76.CosmicAppletStatusArea",
+                "com.system76.CosmicAppletTiling",
+                "com.system76.CosmicAppletAudio",
+                "com.system76.CosmicAppletBluetooth",
+                "com.system76.CosmicAppletNetwork",
+                "com.system76.CosmicAppletBattery",
+                "com.system76.CosmicAppletNotifications",
+                "com.system76.CosmicAppletPower",
+            ],
+        ))
+      '';
+      panelEntries = ''
+        [
+            "Panel",
+        ]
+      '';
+      # cpu + memory only: panel draws exactly what content_order lists
+      # (app.rs builds every ContentType it finds there)
+      minimonOrder = "(order: [CpuUsage, MemoryUsage])";
     in {
+      # third-party applets the panel references in panelWings
+      home.packages = [
+        pkgs.cosmic-ext-applet-workspace-icons
+        pkgs.cosmic-ext-applet-minimon
+      ];
       # stylix has no cosmic target: feed its palette into cosmic theme builders,
       # then activation compiles the Builder keys into the Theme entries apps read
       xdg.configFile =
@@ -132,7 +165,14 @@
           "cosmic/com.system76.CosmicComp/v1/autotile".text = "true";
           "cosmic/com.system76.CosmicComp/v1/autotile_behavior".text = "Global";
           "cosmic/com.system76.CosmicComp/v1/xkb_config".text = xkbConfig;
+          "cosmic/com.system76.CosmicPanel/v1/entries".text = panelEntries;
+          "cosmic/com.system76.CosmicPanel.Panel/v1/plugins_wings".text = panelWings;
+          "cosmic/io.github.cosmic_utils.minimon-applet-panel/v1/content_order".text = minimonOrder;
         };
+      # dock dropped: launcher/overview/workspace pills cover it
+      home.activation.cosmic-drop-dock = lib.hm.dag.entryAfter ["writeBoundary"] ''
+        rm -rf "${config.xdg.configHome}/cosmic/com.system76.CosmicPanel.Dock"
+      '';
       home.activation.cosmic-build-theme = lib.hm.dag.entryAfter ["writeBoundary"] ''
         XDG_CONFIG_HOME="${config.xdg.configHome}" ${lib.getExe' pkgs.cosmic-ext-ctl "cosmic-ctl"} build-theme > /dev/null
       '';
