@@ -479,9 +479,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "75567806512148785942533c525e9a6f11d6ee3b",
-      "url": "https://github.com/noctalia-dev/noctalia-shell/archive/75567806512148785942533c525e9a6f11d6ee3b.tar.gz",
-      "hash": "sha256-IZGtjjYusNZOTJduSlwYMMcNYdF+Z9QtldmZjiyylVE="
+      "revision": "d07941ef234278f1c7d181b8e65d1474ab6bee6b",
+      "url": "https://github.com/noctalia-dev/noctalia-shell/archive/d07941ef234278f1c7d181b8e65d1474ab6bee6b.tar.gz",
+      "hash": "sha256-5Kp8tdc6dSGBpOJzIsYgCo4npYW0H03ATncCq6VWjuM="
     },
     "noctalia-greeter": {
       "type": "Git",
@@ -492,9 +492,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "6121839c7b177bc5366c0bb346c23a3cd26eaa29",
-      "url": "https://github.com/noctalia-dev/noctalia-greeter/archive/6121839c7b177bc5366c0bb346c23a3cd26eaa29.tar.gz",
-      "hash": "sha256-jTvXVlKoNXQ6o3Ef4s5xxZJXfecgNwbX3GsDGa34g+Q="
+      "revision": "a04fae5435fa98f2cb6404e63593801ad0d37026",
+      "url": "https://github.com/noctalia-dev/noctalia-greeter/archive/a04fae5435fa98f2cb6404e63593801ad0d37026.tar.gz",
+      "hash": "sha256-x781SYrYsYcHHNUC5mR31okEQ8IfvwZAs3BrYD3U3t4="
     },
     "nur": {
       "type": "Git",

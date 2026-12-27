@@ -13,6 +13,7 @@ just switch <h>   # nix run .#<h> -- switch
 just test <h>     # nix run .#<h> -- test (needs sudo)
 just vm <h>       # build + run test VM, host store, disk untouched
 just update       # fzf-pick pins, npins update (no commit)
+just update -a    # npins update all pins (skip fzf)
 just look         # npins update --dry-run: preview pin drift
 just freeze <p>   # hold a pin at its rev (npins update skips it)
 just pins         # npins show: list pins without eval
