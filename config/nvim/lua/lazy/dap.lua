@@ -51,7 +51,7 @@ return {
         host = "localhost",
         port = "${port}",
         executable = {
-          command = "js-debug-adapter",
+          command = "js-debug",
           args = {
             "${port}",
           },
