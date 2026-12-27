@@ -6,17 +6,22 @@
   flake-file.inputs.niri.url = "github:epireyn/niri-flake";
 
   core.desktop.wm.niri = {host, ...}: {
+    # cosmic hosts keep niri only as a bare fallback session: its waybar/mako
+    # systemd services and swayidle/swaylock would clash with cosmic's own.
     includes =
-      [
-        <core.desktop.menu-launcher.fuzzel>
-        <core.desktop.misc>
-        <core.desktop.screenshot>
-      ]
-      ++ (
-        if host.wm == "noctalia"
-        then []
-        else [<core.desktop.statusbar.waybar> <core.desktop.notification.mako>]
-      );
+      if host.wm == "cosmic"
+      then []
+      else
+        [
+          <core.desktop.menu-launcher.fuzzel>
+          <core.desktop.misc>
+          <core.desktop.screenshot>
+        ]
+        ++ (
+          if host.wm == "noctalia"
+          then []
+          else [<core.desktop.statusbar.waybar> <core.desktop.notification.mako>]
+        );
 
     nixos = {pkgs, ...}: {
       nixpkgs.overlays = [inputs.niri.overlays.niri];
@@ -172,7 +177,7 @@
         prefer-no-csd = true;
 
         spawn-at-startup =
-          lib.optional (host.wm != "noctalia") {command = ["swaybg" "-i" config.stylix.image];}
+          lib.optional (host.wm != "noctalia") {command = ["${pkgs.swaybg}/bin/swaybg" "-i" config.stylix.image];}
           ++ lib.optional (host.wm == "noctalia") {command = ["noctalia"];};
 
         hotkey-overlay.skip-at-startup = true;
@@ -191,8 +196,6 @@
           lib.mkMerge [
             {
               # App launchers
-              "Mod+Space".hotkey-overlay.title = "Launcher";
-              "Mod+Space".action.spawn = menu.launcher;
               "Mod+T".hotkey-overlay.title = "Terminal";
               "Mod+T".action.spawn = [terminalName];
               # "Mod+E" = {
@@ -201,22 +204,10 @@
               # };
               "Mod+B".hotkey-overlay.title = "Browser";
               "Mod+B".action.spawn = [browserBin];
-              "Mod+C".hotkey-overlay.title = "Calendar";
-              "Mod+C".action.spawn = ["waycal"];
               "Mod+N".hotkey-overlay.title = "Network";
               "Mod+N".action.spawn = ["nm-connection-editor"];
               "Mod+Ctrl+B".hotkey-overlay.title = "Bluetooth";
               "Mod+Ctrl+B".action.spawn = [terminalName "-e" "bluetui"];
-              "Mod+Y".hotkey-overlay.title = "Clipboard";
-              "Mod+Y".action.spawn = menu.clipboard;
-              "Mod+Ctrl+Space".hotkey-overlay.title = "Hub";
-              "Mod+Ctrl+Space".action.spawn = menu.hub;
-              "Mod+A".hotkey-overlay.title = "Audio";
-              "Mod+A".action.spawn = menu.audio;
-              "Mod+E".hotkey-overlay.title = "Emoji";
-              "Mod+E".action.spawn = ["fuzzel-emoji"];
-              "Mod+X".hotkey-overlay.title = "Power";
-              "Mod+X".action.spawn = menu.power;
               # Window management
               "Mod+Q".hotkey-overlay.title = "Close window";
               "Mod+Q".action = close-window;
@@ -268,17 +259,6 @@
               "Mod+Shift+Equal".action.set-window-height = "+10%";
 
               # Screenshots & Recording
-              # repeat = false: one-shot commands, holding the key must not spam them
-              "Mod+S".repeat = false;
-              "Mod+S".hotkey-overlay.title = "Screenshot annotate";
-              "Mod+S".action.spawn = ["screenshot-annotate"];
-              "Mod+Shift+S".repeat = false;
-              "Mod+Shift+S".hotkey-overlay.title = "Screenshot fullscreen";
-              "Mod+Shift+S".action.spawn = ["screenshot-fullscreen"];
-              "Mod+Ctrl+S".repeat = false;
-              "Mod+Ctrl+S".hotkey-overlay.title = "Record screen";
-              "Mod+Ctrl+S".action.spawn = ["record-toggle"];
-
               # Audio
               "XF86AudioRaiseVolume".allow-when-locked = true;
               "XF86AudioRaiseVolume".action.spawn = ["soundctl" "up"];
@@ -325,11 +305,38 @@
             wsFocus
             wsMove
             arrowMove
-            (lib.mkIf (host.isLaptop or false) {
+            # menu/screenshot helpers only exist when the WM hosts its chrome
+            (lib.mkIf (host.wm != "cosmic") {
+              "Mod+Space".hotkey-overlay.title = "Launcher";
+              "Mod+Space".action.spawn = menu.launcher;
+              "Mod+C".hotkey-overlay.title = "Calendar";
+              "Mod+C".action.spawn = ["waycal"];
+              "Mod+Y".hotkey-overlay.title = "Clipboard";
+              "Mod+Y".action.spawn = menu.clipboard;
+              "Mod+Ctrl+Space".hotkey-overlay.title = "Hub";
+              "Mod+Ctrl+Space".action.spawn = menu.hub;
+              "Mod+A".hotkey-overlay.title = "Audio";
+              "Mod+A".action.spawn = menu.audio;
+              "Mod+E".hotkey-overlay.title = "Emoji";
+              "Mod+E".action.spawn = ["fuzzel-emoji"];
+              "Mod+X".hotkey-overlay.title = "Power";
+              "Mod+X".action.spawn = menu.power;
+              # repeat = false: one-shot commands, holding the key must not spam them
+              "Mod+S".repeat = false;
+              "Mod+S".hotkey-overlay.title = "Screenshot annotate";
+              "Mod+S".action.spawn = ["screenshot-annotate"];
+              "Mod+Shift+S".repeat = false;
+              "Mod+Shift+S".hotkey-overlay.title = "Screenshot fullscreen";
+              "Mod+Shift+S".action.spawn = ["screenshot-fullscreen"];
+              "Mod+Ctrl+S".repeat = false;
+              "Mod+Ctrl+S".hotkey-overlay.title = "Record screen";
+              "Mod+Ctrl+S".action.spawn = ["record-toggle"];
+            })
+            (lib.mkIf ((host.isLaptop or false) && host.wm != "cosmic") {
               "Mod+G".hotkey-overlay.title = "Battery";
               "Mod+G".action.spawn = ["fuzzel-battery"];
             })
-            (lib.mkIf (host.wm != "noctalia") {
+            (lib.mkIf (host.wm != "noctalia" && host.wm != "cosmic") {
               "Mod+Ctrl+D".hotkey-overlay.title = "Dismiss Notification";
               "Mod+Ctrl+D".action.spawn = ["makoctl" "dismiss"];
               "Mod+Ctrl+N".hotkey-overlay.title = "Toggle DND";
