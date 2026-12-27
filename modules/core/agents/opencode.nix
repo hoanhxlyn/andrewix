@@ -8,7 +8,7 @@
   }: let
     isWsl = osConfig.wsl.enable or false;
   in {
-    home.file.".config/opencode/commands/gh.md".source = "${self}/config/opencode/gh.md";
+    home.file.".config/opencode/commands/gh.md".source = "${self}/config/opencode/commands/gh.md";
     home.file.".config/opencode/instructions".source = "${self}/config/opencode/instructions";
 
     home.activation.opencodeCliSeed = lib.hm.dag.entryAfter ["linkGeneration"] ''
