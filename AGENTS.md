@@ -70,7 +70,7 @@ NixOS + Home Manager via **flake-parts** + **vic/den** dendritic framework. Modu
 | `npins/`                | Generated input lock + resolver — DO NOT EDIT    |
 | `secrets/`              | sops-nix encrypted secrets                        |
 | `config/`               | Non-Nix app configs (symlinked into `~/.config`)  |
-| `flake.nix`             | Hand-owned shim: `{ outputs = _: import ./.; }` — inputs come from npins + with-inputs |
+| `flake.nix`             | Hand-owned entrypoint — outputs computed inline via npins + with-inputs           |
 
 Host builder: `mkHost` in `modules/_lib/mk-host.nix` compose `_settings.nix` + per-host data + workstation/homelab/wsl variant. Layout turn flat monitor attrs into niri nested shape, set variant flag (`homelab.enable` for homelab hosts, `wsl.enable` for WSL hosts).
 
@@ -160,7 +160,7 @@ just lock               # sync npins/ with the new declared inputs
 
 ## Hard rules
 
-1. **NEVER hand-edit `npins/`** — it is generated; sync with `just lock` after editing `flake-file.inputs`. `flake.nix` is a hand-owned shim — don't regenerate it.
+1. **NEVER hand-edit `npins/`** — it is generated; sync with `just lock` after editing `flake-file.inputs`. `flake.nix` is hand-owned — don't regenerate it.
 2. **NEVER change `stateVersion`** (currently `26.05`, set in `modules/core/system/nix-setting.nix`).
 3. **NEVER commit without** `just fmt && just lint` (add `just test <host>` when feasible).
 4. **User: `andrew`, system: `x86_64-linux`.**

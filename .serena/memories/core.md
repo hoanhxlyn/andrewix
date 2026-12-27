@@ -6,7 +6,7 @@ User: andrew, system x86_64-linux. The React SPA in `web/` is separate from the 
 ## Source map
 
 - npins/ — GENERATED input lock (npins/sources.json + vendored default.nix + follows.nix + flake-file-urls.tsv). NEVER hand-edit; sync with `just lock` after adding inputs or editing flake-file.*.
-- flake.nix — hand-owned shim `{ outputs = _: import ./.; }`; inputs resolve via npins + denful/with-inputs (default.nix). Hashes only live in npins/sources.json.
+- flake.nix — hand-owned entrypoint; outputs computed inline via npins + denful/with-inputs. Hashes only live in npins/sources.json.
 - modules/hosts.nix — one mkHost entry per host: hardware facts (chassis, cpu, gpu, bootLoader, storage, chargeThreshold, enableGaming) + monitors. ONLY place hostnames appear.
 - modules/schema.nix + modules/_lib/host-facts.nix — fact types feed den.schema.host; mkHost rejects unknown fact names.
 - modules/_lib/mk-host.nix — host builder: composes _settings.nix + per-host data + variant. These 3 files (hosts.nix, schema.nix, _lib/mk-host.nix) use relative imports because flake outputs compute; every other file takes {self, ...} and imports via ${self} (relative imports elsewhere are a bug).
