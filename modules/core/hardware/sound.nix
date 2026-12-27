@@ -1,11 +1,9 @@
 {self, ...}: {
   core.hardware.sound.homeManager = {pkgs, ...}: {
     home.packages = [
-      (pkgs.writeShellApplication {
-        name = "soundctl";
-        runtimeInputs = [pkgs.wireplumber]; # provides wpctl
-        text = builtins.readFile "${self}/config/volume/soundctl.sh";
-      })
+      (pkgs.writers.writeFishBin "soundctl" {
+        makeWrapperArgs = ["--prefix" "PATH" ":" (pkgs.lib.makeBinPath [pkgs.wireplumber])];
+      } (builtins.readFile "${self}/config/volume/soundctl.fish"))
     ];
   };
 

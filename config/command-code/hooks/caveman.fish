@@ -1,6 +1,3 @@
-#!/usr/bin/env bash
-set -euo pipefail
-
 jq -n '{
   hookSpecificOutput: {
     hookEventName: "SessionStart",

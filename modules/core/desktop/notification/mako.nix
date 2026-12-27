@@ -13,7 +13,7 @@
         "center-left"
         "center"
       ];
-      dndToggle = pkgs.writeShellScriptBin "dnd-toggle" (builtins.readFile "${self}/scripts/mako/dnd-toggle.sh");
+      dndToggle = pkgs.writers.writeFishBin "dnd-toggle" {} (builtins.readFile "${self}/scripts/mako/dnd-toggle.fish");
     in
       assert builtins.elem host.appearance.toast.position anchors
       || builtins.throw "appearance.toast.position must be a mako anchor, got \"${host.appearance.toast.position}\""; {

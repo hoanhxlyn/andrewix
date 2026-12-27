@@ -54,21 +54,17 @@
       home.packages =
         [
           pkgs.libnotify
-          (pkgs.writeShellScriptBin "fuzzel-clipboard" (builtins.readFile "${self}/scripts/fuzzel/clipboard.sh"))
+          (pkgs.writers.writeFishBin "fuzzel-clipboard" {} (builtins.readFile "${self}/scripts/fuzzel/clipboard.fish"))
 
-          (pkgs.writeShellScriptBin "fuzzel-audio" (builtins.readFile "${self}/scripts/fuzzel/audio.sh"))
+          (pkgs.writers.writeFishBin "fuzzel-audio" {} (builtins.readFile "${self}/scripts/fuzzel/audio.fish"))
 
-          (pkgs.writeShellApplication {
-            name = "fuzzel-notifications";
-            runtimeInputs = with pkgs; [jq libnotify fuzzel mako];
-            text = builtins.readFile "${self}/scripts/fuzzel/notifications.sh";
-          })
+          (pkgs.writers.writeFishBin "fuzzel-notifications" {
+            makeWrapperArgs = ["--prefix" "PATH" ":" (pkgs.lib.makeBinPath [pkgs.jq pkgs.libnotify pkgs.fuzzel pkgs.mako])];
+          } (builtins.readFile "${self}/scripts/fuzzel/notifications.fish"))
 
-          (pkgs.writeShellApplication {
-            name = "fuzzel-emoji";
-            runtimeInputs = with pkgs; [curl jq wl-clipboard libnotify fuzzel];
-            text = builtins.readFile "${self}/scripts/fuzzel/emoji.sh";
-          })
+          (pkgs.writers.writeFishBin "fuzzel-emoji" {
+            makeWrapperArgs = ["--prefix" "PATH" ":" (pkgs.lib.makeBinPath [pkgs.curl pkgs.jq pkgs.wl-clipboard pkgs.libnotify pkgs.fuzzel])];
+          } (builtins.readFile "${self}/scripts/fuzzel/emoji.fish"))
 
           (pkgs.writeShellScriptBin "fuzzel-font" ''
             selection=$(fc-list -f '%{family}\n' | sort -u | fuzzel --dmenu --prompt="Font: ")

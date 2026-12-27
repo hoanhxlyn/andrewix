@@ -52,19 +52,20 @@
     }: let
       # scripts/waybar/{mouse,gamepad}.sh are bar-agnostic but the noctalia host
       # excludes <core.desktop.statusbar.waybar>, so wrap them here too
-      mouseScript = pkgs.writeShellApplication {
-        name = "waybar-mouse";
-        runtimeInputs = [
-          pkgs.coreutils
-          inputs.shark-nix.packages.${pkgs.stdenv.hostPlatform.system}.shark-battery
+      mouseScript = pkgs.writers.writeFishBin "waybar-mouse" {
+        makeWrapperArgs = [
+          "--prefix"
+          "PATH"
+          ":"
+          (pkgs.lib.makeBinPath [
+            pkgs.coreutils
+            inputs.shark-nix.packages.${pkgs.stdenv.hostPlatform.system}.shark-battery
+          ])
         ];
-        text = builtins.readFile "${self}/scripts/waybar/mouse.sh";
-      };
-      gamepad = pkgs.writeShellApplication {
-        name = "waybar-gamepad";
-        runtimeInputs = [pkgs.coreutils pkgs.libnotify];
-        text = builtins.readFile "${self}/scripts/waybar/gamepad.sh";
-      };
+      } (builtins.readFile "${self}/scripts/waybar/mouse.fish");
+      gamepad = pkgs.writers.writeFishBin "waybar-gamepad" {
+        makeWrapperArgs = ["--prefix" "PATH" ":" (pkgs.lib.makeBinPath [pkgs.coreutils pkgs.libnotify])];
+      } (builtins.readFile "${self}/scripts/waybar/gamepad.fish");
       # agent-glow spawns python3 from the shell env; route it through uv so
       # the machine itself stays python-less
       python3Uv = pkgs.writeShellScriptBin "python3" ''

@@ -11,29 +11,26 @@
       config,
       ...
     }: let
-      dndScript = pkgs.writeShellApplication {
-        name = "waybar-dnd";
-        runtimeInputs = [pkgs.coreutils];
-        text = builtins.readFile "${self}/scripts/waybar/dnd.sh";
-      };
-      recordingScript = pkgs.writeShellApplication {
-        name = "waybar-recording";
-        runtimeInputs = [pkgs.procps];
-        text = builtins.readFile "${self}/scripts/waybar/recording.sh";
-      };
-      gamepad = pkgs.writeShellApplication {
-        name = "waybar-gamepad";
-        runtimeInputs = [pkgs.coreutils pkgs.libnotify];
-        text = builtins.readFile "${self}/scripts/waybar/gamepad.sh";
-      };
-      mouseScript = pkgs.writeShellApplication {
-        name = "waybar-mouse";
-        runtimeInputs = [
-          pkgs.coreutils
-          inputs.shark-nix.packages.${pkgs.stdenv.hostPlatform.system}.shark-battery
+      dndScript = pkgs.writers.writeFishBin "waybar-dnd" {
+        makeWrapperArgs = ["--prefix" "PATH" ":" (pkgs.lib.makeBinPath [pkgs.coreutils])];
+      } (builtins.readFile "${self}/scripts/waybar/dnd.fish");
+      recordingScript = pkgs.writers.writeFishBin "waybar-recording" {
+        makeWrapperArgs = ["--prefix" "PATH" ":" (pkgs.lib.makeBinPath [pkgs.procps])];
+      } (builtins.readFile "${self}/scripts/waybar/recording.fish");
+      gamepad = pkgs.writers.writeFishBin "waybar-gamepad" {
+        makeWrapperArgs = ["--prefix" "PATH" ":" (pkgs.lib.makeBinPath [pkgs.coreutils pkgs.libnotify])];
+      } (builtins.readFile "${self}/scripts/waybar/gamepad.fish");
+      mouseScript = pkgs.writers.writeFishBin "waybar-mouse" {
+        makeWrapperArgs = [
+          "--prefix"
+          "PATH"
+          ":"
+          (pkgs.lib.makeBinPath [
+            pkgs.coreutils
+            inputs.shark-nix.packages.${pkgs.stdenv.hostPlatform.system}.shark-battery
+          ])
         ];
-        text = builtins.readFile "${self}/scripts/waybar/mouse.sh";
-      };
+      } (builtins.readFile "${self}/scripts/waybar/mouse.fish");
       # waybar names its bar modules after the compositor (niri/*, hyprland/*)
       wm =
         if host.wm == "hyprland"
