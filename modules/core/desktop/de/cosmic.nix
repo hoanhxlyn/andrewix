@@ -41,17 +41,21 @@
           (s ["Super" "Ctrl"] "Up" "Move(Up)")
           ws
           (s ["Super"] "v" "ToggleWindowFloating")
-          (s ["Super"] "o" "WorkspaceOverview")
+          # launcher + workspace overview live under System in cosmic-settings-config
+          (s ["Super"] "o" "System(WorkspaceOverview)")
           (s ["Super"] "f" "Maximize")
           (s ["Super" "Shift"] "f" "Fullscreen")
           (s ["Super"] "w" "ToggleStacking")
           (s ["Super"] "r" "Resizing(Outwards)")
           (s ["Super" "Shift"] "r" "Resizing(Inwards)")
-          # launcher/screenshot/power replace the fuzzel/screenshot script binds
-          (s ["Super"] "space" "Launcher")
+          # super+space opens the application library (like the removed panel button)
+          (s ["Super"] "space" "System(AppLibrary)")
           (s ["Super"] "s" "System(Screenshot)")
           (s ["Super"] "x" "System(LogOut)")
           (s ["Super"] "m" "System(Mute)")
+          (s ["Super"] "n" "Spawn(\"cosmic-settings network\")")
+          (s ["Super" "Ctrl"] "b" "Spawn(\"cosmic-settings bluetooth\")")
+          (s ["Super"] "c" "Spawn(\"cosmic-settings date-time\")")
           (s ["Super"] "t" "System(Terminal)")
           (s ["Super"] "b" "Spawn(\"${
             {
@@ -150,25 +154,31 @@
       ];
       # stylix has no cosmic target: feed its palette into cosmic theme builders,
       # then activation compiles the Builder keys into the Theme entries apps read
+      # cosmic components rewrite their config files at runtime (config daemon
+      # replaces the symlink with a real file), so a switch must overwrite them
+      # instead of colliding with stale .bak backups
       xdg.configFile =
-        builder "Dark"
-        // builder "Light"
-        // fontKeys "Dark"
-        // fontKeys "Light"
-        // {
-          "cosmic/com.system76.CosmicTheme.Mode/v1/is_dark".text =
-            lib.boolToString (config.stylix.polarity == "dark");
-          "cosmic/com.system76.CosmicTheme.Mode/v1/auto_switch".text = "false";
-          "cosmic/com.system76.CosmicBackground.Dark/v1/all".text = wallpaper;
-          "cosmic/com.system76.CosmicBackground.Light/v1/all".text = wallpaper;
-          "cosmic/com.system76.CosmicSettings.Shortcuts/v1/custom".text = custom;
-          "cosmic/com.system76.CosmicComp/v1/autotile".text = "true";
-          "cosmic/com.system76.CosmicComp/v1/autotile_behavior".text = "Global";
-          "cosmic/com.system76.CosmicComp/v1/xkb_config".text = xkbConfig;
-          "cosmic/com.system76.CosmicPanel/v1/entries".text = panelEntries;
-          "cosmic/com.system76.CosmicPanel.Panel/v1/plugins_wings".text = panelWings;
-          "cosmic/io.github.cosmic_utils.minimon-applet-panel/v1/content_order".text = minimonOrder;
-        };
+        lib.mapAttrs (_: file: file // {force = true;})
+        (
+          builder "Dark"
+          // builder "Light"
+          // fontKeys "Dark"
+          // fontKeys "Light"
+          // {
+            "cosmic/com.system76.CosmicTheme.Mode/v1/is_dark".text =
+              lib.boolToString (config.stylix.polarity == "dark");
+            "cosmic/com.system76.CosmicTheme.Mode/v1/auto_switch".text = "false";
+            "cosmic/com.system76.CosmicBackground.Dark/v1/all".text = wallpaper;
+            "cosmic/com.system76.CosmicBackground.Light/v1/all".text = wallpaper;
+            "cosmic/com.system76.CosmicSettings.Shortcuts/v1/custom".text = custom;
+            "cosmic/com.system76.CosmicComp/v1/autotile".text = "true";
+            "cosmic/com.system76.CosmicComp/v1/autotile_behavior".text = "Global";
+            "cosmic/com.system76.CosmicComp/v1/xkb_config".text = xkbConfig;
+            "cosmic/com.system76.CosmicPanel/v1/entries".text = panelEntries;
+            "cosmic/com.system76.CosmicPanel.Panel/v1/plugins_wings".text = panelWings;
+            "cosmic/io.github.cosmic_utils.minimon-applet-panel/v1/content_order".text = minimonOrder;
+          }
+        );
       # dock dropped: launcher/overview/workspace pills cover it
       home.activation.cosmic-drop-dock = lib.hm.dag.entryAfter ["writeBoundary"] ''
         rm -rf "${config.xdg.configHome}/cosmic/com.system76.CosmicPanel.Dock"
