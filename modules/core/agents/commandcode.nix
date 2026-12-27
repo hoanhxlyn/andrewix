@@ -37,7 +37,7 @@
       ".commandcode/settings.json".source =
         jsonFormat.generate "commandcode-settings.json"
         (lib.importJSON "${self}/config/command-code/settings.json");
-      ".commandcode/hooks/caveman.sh".source = "${self}/config/command-code/hooks/caveman.sh";
+      ".commandcode/hooks/caveman.fish".source = "${self}/config/command-code/hooks/caveman.fish";
     };
   };
 }
