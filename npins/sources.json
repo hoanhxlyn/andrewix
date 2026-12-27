@@ -137,17 +137,21 @@
       "hash": "sha256-jKjzVJeULMMEMJreywQz8IyskBvec1S12oCen7k6zhM="
     },
     "fcitx5-lotus": {
-      "type": "Git",
+      "type": "GitRelease",
       "repository": {
         "type": "GitHub",
         "owner": "LotusInputMethod",
         "repo": "fcitx5-lotus"
       },
-      "branch": "main",
+      "pre_releases": false,
+      "version_upper_bound": null,
+      "release_prefix": null,
       "submodules": false,
-      "revision": "8f5d1b192450c83b7bad7c67f623c7627c1800e2",
-      "url": "https://github.com/LotusInputMethod/fcitx5-lotus/archive/8f5d1b192450c83b7bad7c67f623c7627c1800e2.tar.gz",
-      "hash": "sha256-9zdxS1U5BukEo9h/iUkgQDbjgA5/Cuak5kZOsYly4Pw="
+      "version": "v7.1.0",
+      "revision": "5e70230114bb95581e6d2b828ce4440125c5ed3d",
+      "url": "https://api.github.com/repos/LotusInputMethod/fcitx5-lotus/tarball/refs/tags/v7.1.0",
+      "hash": "sha256-p0I+qFVUXJNCxbnO1hh/+4uj/eVES4pt90D3qL2V14Y=",
+      "frozen": true
     },
     "firefox-gnome-theme": {
       "type": "Git",
@@ -254,7 +258,8 @@
       "version": "50.1",
       "revision": "a1d76ce2f19fa753bb75778db52a5d946d9823b9",
       "url": "https://gitlab.gnome.org/api/v4/projects/GNOME%2Fgnome-shell/repository/archive.tar.gz?sha=50.1",
-      "hash": "sha256-RJFlFW8GiMei6oqUGrMkGEvVqOH8U7Q8abc1yK4VKD8="
+      "hash": "sha256-RJFlFW8GiMei6oqUGrMkGEvVqOH8U7Q8abc1yK4VKD8=",
+      "frozen": true
     },
     "gradient": {
       "type": "Git",
@@ -450,7 +455,8 @@
       "submodules": false,
       "revision": "1e69be93f90631933f1b6cb823bc985c152d2575",
       "url": "https://github.com/NixOS/nixpkgs/archive/1e69be93f90631933f1b6cb823bc985c152d2575.tar.gz",
-      "hash": "sha256-HMxPvn+E8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A="
+      "hash": "sha256-HMxPvn+E8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A=",
+      "frozen": true
     },
     "nixpkgs-stable": {
       "type": "Git",
@@ -658,7 +664,8 @@
       "submodules": false,
       "revision": "6f92e2d42f1ecff784a7a7b2e1dc9da00a97b8b6",
       "url": "https://github.com/tinted-theming/schemes/archive/6f92e2d42f1ecff784a7a7b2e1dc9da00a97b8b6.tar.gz",
-      "hash": "sha256-aN2/dKjE+lLJN/2z+igmUU17+df9ayfnqeqQqQsw80E="
+      "hash": "sha256-aN2/dKjE+lLJN/2z+igmUU17+df9ayfnqeqQqQsw80E=",
+      "frozen": true
     },
     "tinted-tmux": {
       "type": "Git",

@@ -93,6 +93,13 @@ unfreeze p:
 pins:
   npins show
 
+# Sync npins/ with flake-file.inputs. rm first: with a stray flake.lock on
+# disk, write-lock dispatches to write-flake and clobbers the hand-owned shim.
+[group('nixos')]
+lock:
+  rm -f flake.lock
+  nix run .#write-lock
+
 # System-wide GC, delete old gens
 [group('nixos')]
 gc:

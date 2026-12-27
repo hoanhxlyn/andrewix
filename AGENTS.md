@@ -16,6 +16,7 @@ just update       # fzf-pick pins, npins update (no commit)
 just look         # npins update --dry-run: preview pin drift
 just freeze <p>   # hold a pin at its rev (npins update skips it)
 just pins         # npins show: list pins without eval
+just lock         # sync npins/ with flake-file.inputs (guards stray flake.lock)
 just search <pkg> # nps -e <pkg> in fzf
 just homelab      # ssh into the homelab once tailscale reaches it
 just list-gen     # nixos-rebuild list-generations
@@ -31,7 +32,7 @@ Hosts: `asus-rog-gl552vx`, `msi-gf63`, `home-pc`, `home-wsl`, `work-wsl`. Only n
 alejandra . && statix check && deadnix --no-underscore --fail
 nix flake check .
 nix run .#<host> -- build|boot|switch|test
-nix run .#write-lock    # sync npins/ with flake-file.inputs
+just lock               # sync npins/ with flake-file.inputs
 npins update            # update pins (or just update)
 ```
 
@@ -153,12 +154,12 @@ just build <host>
 After add inputs or edit `flake-file.*`, regenerate:
 
 ```bash
-nix run .#write-lock    # sync npins/ with the new declared inputs
+just lock               # sync npins/ with the new declared inputs
 ```
 
 ## Hard rules
 
-1. **NEVER hand-edit `npins/`** — it is generated; sync with `nix run .#write-lock` after editing `flake-file.inputs`. `flake.nix` is a hand-owned shim — don't regenerate it.
+1. **NEVER hand-edit `npins/`** — it is generated; sync with `just lock` after editing `flake-file.inputs`. `flake.nix` is a hand-owned shim — don't regenerate it.
 2. **NEVER change `stateVersion`** (currently `26.05`, set in `modules/core/system/nix-setting.nix`).
 3. **NEVER commit without** `just fmt && just lint` (add `just test <host>` when feasible).
 4. **User: `andrew`, system: `x86_64-linux`.**
@@ -176,9 +177,10 @@ nix run .#write-lock    # sync npins/ with the new declared inputs
 - **Gradient NAR store on the HDD:** `services.gradient.baseDir` point at `/data/gradient`, mounted from the homelab's second disk `sdb` by label `gradient`. Disko only manage the SSD, so the HDD survive reinstall — but its filesystem must exist once, by hand on a fresh homelab:
   `sudo wipefs -a /dev/sdb && sudo mkfs.xfs -L gradient /dev/sdb`
   Then `sudo mount /data && sudo systemd-tmpfiles --create`. A stale GPT from an old disk make plain `mkfs` refuse, hence the `wipefs`; a bare labelled filesystem with no partition table is the mount target. Skip it and the box still boot (`nofail`) while `gradient-server` fail on the missing `baseDir`.
-- **Gradient upgrade floor:** a newer gradient release refuse to start while the DB or storage migrations of its floor release are missing — log: `the database is behind the upgrade floor: migration <name> of <release> is not applied. Run <release> until its database and storage migrations finish, then start this release again`. Fix: change `flake-file.inputs.gradient.url` in `modules/core/services/gradient.nix` to that release tag (`github:wavelens/gradient/v2.1.0`), `nix run .#write-lock`, `just switch`; wait until every floor storage migration log `storage migration applied` — verify with `sudo -u postgres psql -d gradient -Atc "select name, applied_at from storage_migration"` — then unpin and switch again. Never jump past a floor release. Floor and its storage migration names live in `backend/gradient-migration/src/lib.rs` (`UPGRADE_FLOOR`) of the target rev; a pinned older module can take `state.tasks.*.wildcard` as comma-separated string where newer revs take a list — read `nix/modules/gradient-state.nix` at the tag before building.
+- **Gradient upgrade floor:** a newer gradient release refuse to start while the DB or storage migrations of its floor release are missing — log: `the database is behind the upgrade floor: migration <name> of <release> is not applied. Run <release> until its database and storage migrations finish, then start this release again`. Fix: change `flake-file.inputs.gradient.url` in `modules/core/services/gradient.nix` to that release tag (`github:wavelens/gradient/v2.1.0`), `just lock`, `just switch`; wait until every floor storage migration log `storage migration applied` — verify with `sudo -u postgres psql -d gradient -Atc "select name, applied_at from storage_migration"` — then unpin and switch again. Never jump past a floor release. Floor and its storage migration names live in `backend/gradient-migration/src/lib.rs` (`UPGRADE_FLOOR`) of the target rev; a pinned older module can take `state.tasks.*.wildcard` as comma-separated string where newer revs take a list — read `nix/modules/gradient-state.nix` at the tag before building.
 - **First-boot password:** installer (`install.fish`) prompt for it and set with `nixos-enter` before reboot; no default password in repo. Known `admin123` survive only inside `virtualisation.vmVariant` (`modules/core/hardware/disko.nix`) for `just vm`. Machines installed before this still hold old bootstrap password — check with `sudo passwd -S andrew` and run `passwd` if it show `P`.
 - **WSL PATH:** `modules/devices/wsl.nix` disable WSL interop `$PATH` because Windows PATH live on slow 9P/DrvFs mount. Invoke `.exe`s by absolute path; `wsl-open` wrapper handle explorer.exe's spurious non-zero exit.
+- **Frozen pins:** `nixpkgs` (master tip breaks hid-parser via flit_core 4.2.0), `fcitx5-lotus`/`gnome-shell` (held at the versions `i18n.nix`/stylix expect — bump = unfreeze, re-pin with `npins add --at <tag> --frozen`), `niri-stable`/`xwayland-satellite-stable` (pinned at niri-flake's refs.nix revs), `tinted-schemes` (held at branch `spec-0.11` — stylix's transitive input, an intentional override of its no-ref declaration). `just unfreeze <p>` to move one deliberately.
 - **Secrets:** sops aspect included on every workstation (via `<core.services>`), homelab and WSL host. Decrypt with shared age key at `~/.config/sops-nix/keys.txt`, which must be present on each host. Edit via `sops secrets/secrets.yaml`; declare new secrets in `modules/core/services/sync/sops.nix` under `sops.secrets`.
 - **GC manual:** no `nix.gc` timer on workstations; run `just gc` (wipe old system gens + store gc, need sudo). The homelab GCs its worker store weekly on its own.
 
