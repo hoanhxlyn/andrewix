@@ -35,9 +35,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "86cbea4dca62e08fb7fd83a70e96472f92574782",
-      "url": "https://github.com/tomyun/base16-fish/archive/86cbea4dca62e08fb7fd83a70e96472f92574782.tar.gz",
-      "hash": "sha256-XCUQLoLfBJ8saWms2HCIj4NEN+xNsWBlU1NrEPcQG4s="
+      "revision": "2f6dd973a9075dabccd26f1cded09508180bf5fe",
+      "url": "https://github.com/tomyun/base16-fish/archive/2f6dd973a9075dabccd26f1cded09508180bf5fe.tar.gz",
+      "hash": "sha256-PebymhVYbL8trDVVXxCvZgc0S5VxI7I1Hv4RMSquTpA="
     },
     "base16-helix": {
       "type": "Git",
@@ -61,9 +61,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "577fe8125d74ff456cf942c733a85d769afe58b7",
-      "url": "https://github.com/tinted-theming/base16-vim/archive/577fe8125d74ff456cf942c733a85d769afe58b7.tar.gz",
-      "hash": "sha256-e0bpPySdJf0F68Ndanwm+KWHgQiZ0s7liLhvJSWDNsA="
+      "revision": "17e8761922179d73bf0756b5eada76882564c051",
+      "url": "https://github.com/tinted-theming/base16-vim/archive/17e8761922179d73bf0756b5eada76882564c051.tar.gz",
+      "hash": "sha256-JICheOvBNS6e9y8pb/yhkbSZvlR37u1pTi+Ajfcfx6M="
     },
     "caprine": {
       "type": "Url",
@@ -147,10 +147,10 @@
       "version_upper_bound": null,
       "release_prefix": null,
       "submodules": false,
-      "version": "v7.1.0",
-      "revision": "5e70230114bb95581e6d2b828ce4440125c5ed3d",
-      "url": "https://api.github.com/repos/LotusInputMethod/fcitx5-lotus/tarball/refs/tags/v7.1.0",
-      "hash": "sha256-p0I+qFVUXJNCxbnO1hh/+4uj/eVES4pt90D3qL2V14Y="
+      "version": "v7.2.0",
+      "revision": "58eff19429c9e4b2a887ab82d125e99fd16fbb06",
+      "url": "https://api.github.com/repos/LotusInputMethod/fcitx5-lotus/tarball/refs/tags/v7.2.0",
+      "hash": "sha256-vEnsGEh5xfU8VO2kR1G1dlsU58H2sLF/gfPb9kYIxMM="
     },
     "firefox-gnome-theme": {
       "type": "Git",
@@ -226,9 +226,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "3542fe9126dc492e53ddd252bb0260fe035f2c0f",
-      "url": "https://github.com/gytis-ivaskevicius/flake-utils-plus/archive/3542fe9126dc492e53ddd252bb0260fe035f2c0f.tar.gz",
-      "hash": "sha256-fT4ppWeCJ0uR300EH3i7kmgRZnAVxrH+XtK09jQWihk="
+      "revision": "5589d54847c8e6a000d6312e58920fd5e611f159",
+      "url": "https://github.com/gytis-ivaskevicius/flake-utils-plus/archive/5589d54847c8e6a000d6312e58920fd5e611f159.tar.gz",
+      "hash": "sha256-frjoYpfw9HTCF5CKmpoGOrmEz5Oa+FVeUIknCZoqpXc="
     },
     "fromYaml": {
       "type": "Git",
@@ -254,10 +254,10 @@
       "version_upper_bound": null,
       "release_prefix": null,
       "submodules": false,
-      "version": "50.1",
-      "revision": "a1d76ce2f19fa753bb75778db52a5d946d9823b9",
-      "url": "https://gitlab.gnome.org/api/v4/projects/GNOME%2Fgnome-shell/repository/archive.tar.gz?sha=50.1",
-      "hash": "sha256-RJFlFW8GiMei6oqUGrMkGEvVqOH8U7Q8abc1yK4VKD8="
+      "version": "51.2",
+      "revision": "3b1f72337b74a40f6f505fcb498a6f65c0f24aef",
+      "url": "https://gitlab.gnome.org/api/v4/projects/GNOME%2Fgnome-shell/repository/archive.tar.gz?sha=51.2",
+      "hash": "sha256-N95ScjHYz60XAAkr8qxzXmcevf+PbIB8AJoFBgM14rE="
     },
     "gradient": {
       "type": "Git",
@@ -268,9 +268,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "5c74784e1b1c83cb5b8fae3231529b02a155e71b",
-      "url": "https://github.com/wavelens/gradient/archive/5c74784e1b1c83cb5b8fae3231529b02a155e71b.tar.gz",
-      "hash": "sha256-dkDbqF1P+wVAIcxWNudgsq5zFg2yHsbkbvxnFqasnp4="
+      "revision": "b61d9bfc9e7119a8b3965a3503dd6779de0e633d",
+      "url": "https://github.com/wavelens/gradient/archive/b61d9bfc9e7119a8b3965a3503dd6779de0e633d.tar.gz",
+      "hash": "sha256-eJeB2cgvCx7fut7v+A9VAzoA+Hn/XnTlW2XlxlWcHvU="
     },
     "gruvbox-wallpapers": {
       "type": "Git",
@@ -398,9 +398,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "451a3dd814308ef61b5e269599a1d28648d1fcfb",
-      "url": "https://github.com/epireyn/niri-flake/archive/451a3dd814308ef61b5e269599a1d28648d1fcfb.tar.gz",
-      "hash": "sha256-h8tJr31z13h11NfgP7vgi1nL0iLGle7uZEeGMFEM3AI="
+      "revision": "729d601663ad789c4974c2f9bce679996009d370",
+      "url": "https://github.com/epireyn/niri-flake/archive/729d601663ad789c4974c2f9bce679996009d370.tar.gz",
+      "hash": "sha256-XtWER7wvS1fVS0Khivs7BFlhiXCjTj1GRgGqwJoTUw4="
     },
     "niri-stable": {
       "type": "Git",
@@ -409,11 +409,11 @@
         "owner": "niri-wm",
         "repo": "niri"
       },
-      "branch": "master",
+      "branch": "main",
       "submodules": false,
-      "revision": "8ed0da44d974c32c6877d2f4630c314da0717ecb",
-      "url": "https://github.com/niri-wm/niri/archive/8ed0da44d974c32c6877d2f4630c314da0717ecb.tar.gz",
-      "hash": "sha256-ehSMsSpE+0k8r+2Vseu8kangsYxToZv3vinynsDp9zs="
+      "revision": "d6754e6ceac9fcbb19c7fd573799d457400b2a3e",
+      "url": "https://github.com/niri-wm/niri/archive/d6754e6ceac9fcbb19c7fd573799d457400b2a3e.tar.gz",
+      "hash": "sha256-SQlTKDWJL3cQd9TWQCt2bkCI8V8WsCnc9tdD/CWl3ao="
     },
     "niri-unstable": {
       "type": "Git",
@@ -490,9 +490,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "35e91145e3b5fe349024d955d279f7dfa859550c",
-      "url": "https://github.com/noctalia-dev/noctalia-greeter/archive/35e91145e3b5fe349024d955d279f7dfa859550c.tar.gz",
-      "hash": "sha256-W7EixTe7GptqMV0+faLXO8KCK8kzVmZEnQqRf5jWvcY="
+      "revision": "6121839c7b177bc5366c0bb346c23a3cd26eaa29",
+      "url": "https://github.com/noctalia-dev/noctalia-greeter/archive/6121839c7b177bc5366c0bb346c23a3cd26eaa29.tar.gz",
+      "hash": "sha256-jTvXVlKoNXQ6o3Ef4s5xxZJXfecgNwbX3GsDGa34g+Q="
     },
     "nur": {
       "type": "Git",
@@ -503,9 +503,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "dc6b97be5b70356bb2b654eec81281a29abaccfb",
-      "url": "https://github.com/nix-community/NUR/archive/dc6b97be5b70356bb2b654eec81281a29abaccfb.tar.gz",
-      "hash": "sha256-62vicTLXa/F7NC4QzyWRlJJXEeepFHwkj6iJ8cl2V0U="
+      "revision": "66bf54df38010acd925dc35e5ac209401537146c",
+      "url": "https://github.com/nix-community/NUR/archive/66bf54df38010acd925dc35e5ac209401537146c.tar.gz",
+      "hash": "sha256-CZfJNsZShKyIpDpO66iTlrraevjdpc2Ph0TaoHzAiYY="
     },
     "nvf": {
       "type": "Git",
@@ -620,9 +620,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "a8619dc492ca595b21330e3b0b0ff2bc6fe1a5a8",
-      "url": "https://github.com/nix-community/stylix/archive/a8619dc492ca595b21330e3b0b0ff2bc6fe1a5a8.tar.gz",
-      "hash": "sha256-zd/L+cAfFntSCH21UnCclwcpSAkP8e6x6fn4SF0v+38="
+      "revision": "f65f62832a895a0c7afa81181a163d285aaf3e0f",
+      "url": "https://github.com/nix-community/stylix/archive/f65f62832a895a0c7afa81181a163d285aaf3e0f.tar.gz",
+      "hash": "sha256-j/0VCMiaN/01tORrX7CgsgxLvVM01P1Xoo53jpFWpKg="
     },
     "systems": {
       "type": "Git",
@@ -748,11 +748,11 @@
         "owner": "Supreeeme",
         "repo": "xwayland-satellite"
       },
-      "branch": "master",
+      "branch": "main",
       "submodules": false,
-      "revision": "b83eab900644e4c7c77982ce3d44cb490f0c5e1d",
-      "url": "https://github.com/Supreeeme/xwayland-satellite/archive/b83eab900644e4c7c77982ce3d44cb490f0c5e1d.tar.gz",
-      "hash": "sha256-eFEjCCniMCKeWU0PcZNv+tDYe08SLFPjRplyPY8OFt4="
+      "revision": "024fb12d91dea0910ab86b8b587e8f61be99231d",
+      "url": "https://github.com/Supreeeme/xwayland-satellite/archive/024fb12d91dea0910ab86b8b587e8f61be99231d.tar.gz",
+      "hash": "sha256-NEM0hh36LeO4aCwId1ImXkFNyww7MeBv8WG5YzN7/88="
     },
     "xwayland-satellite-unstable": {
       "type": "Git",
