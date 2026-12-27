@@ -60,7 +60,7 @@
       npins
     ];
   in {
-    # flake.nix is a hand-owned shim now; the generated-flake check can't apply
+    # flake.nix is hand-owned; the generated-flake check can't apply
     checks.check-flake-file = pkgs.runCommand "check-flake-file-skip" {} "touch $out";
     packages = den.lib.nh.denPackages {fromFlake = true;} pkgs // {inherit attr-style;};
     devShells.default = pkgs.mkShell {
