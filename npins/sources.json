@@ -1,0 +1,785 @@
+{
+  "pins": {
+    "aic8800": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "hoanhxlyn",
+        "repo": "aic8800-nix"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "365e60e566cb6a295a45b34665bd18512460cab3",
+      "url": "https://github.com/hoanhxlyn/aic8800-nix/archive/365e60e566cb6a295a45b34665bd18512460cab3.tar.gz",
+      "hash": "sha256-7LX1PkXZpWAaPRF4ENFEh2Wgxi+gTbCr7y4PMPJLP6M="
+    },
+    "base16": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "SenchoPens",
+        "repo": "base16.nix"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "6f25db30fd031b5e4abc4731d538e76c2e268b4e",
+      "url": "https://github.com/SenchoPens/base16.nix/archive/6f25db30fd031b5e4abc4731d538e76c2e268b4e.tar.gz",
+      "hash": "sha256-qIsgj5RJTE4zb3TEvX2hYAOowtt4K7ZXYz/4dQiNXIw="
+    },
+    "base16-fish": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "tomyun",
+        "repo": "base16-fish"
+      },
+      "branch": "master",
+      "submodules": false,
+      "revision": "86cbea4dca62e08fb7fd83a70e96472f92574782",
+      "url": "https://github.com/tomyun/base16-fish/archive/86cbea4dca62e08fb7fd83a70e96472f92574782.tar.gz",
+      "hash": "sha256-XCUQLoLfBJ8saWms2HCIj4NEN+xNsWBlU1NrEPcQG4s="
+    },
+    "base16-helix": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "tinted-theming",
+        "repo": "base16-helix"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "4d508123037e7851ad36ebf7d9c48b0e9e1eb581",
+      "url": "https://github.com/tinted-theming/base16-helix/archive/4d508123037e7851ad36ebf7d9c48b0e9e1eb581.tar.gz",
+      "hash": "sha256-E3OAK27smtATTmX45uoTSRsVD+Y+ZiVVfgM/tjpbtYg="
+    },
+    "base16-vim": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "tinted-theming",
+        "repo": "base16-vim"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "577fe8125d74ff456cf942c733a85d769afe58b7",
+      "url": "https://github.com/tinted-theming/base16-vim/archive/577fe8125d74ff456cf942c733a85d769afe58b7.tar.gz",
+      "hash": "sha256-e0bpPySdJf0F68Ndanwm+KWHgQiZ0s7liLhvJSWDNsA="
+    },
+    "caprine": {
+      "type": "Url",
+      "url": "https://github.com/bankjaneo/caprine/releases/download/v2.63.8/Caprine-2.63.8-x86_64.AppImage",
+      "unpack": false,
+      "hash": "sha256-JMNMhQ2IFP+nkOWxZtS9VlylSatWGmG0ylMta0JlmLU="
+    },
+    "community-plugins": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "noctalia-dev",
+        "repo": "community-plugins"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "2aa247e8fcfee57e520048e02eca3e33dfebfe67",
+      "url": "https://github.com/noctalia-dev/community-plugins/archive/2aa247e8fcfee57e520048e02eca3e33dfebfe67.tar.gz",
+      "hash": "sha256-cJDeFpjLFszUTJ5JPPT2T3RWjtG10Vxiuc1Yy/8shgM="
+    },
+    "crane": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "ipetkov",
+        "repo": "crane"
+      },
+      "branch": "master",
+      "submodules": false,
+      "revision": "d34be037e76a38deabf3b0e5605781e667f806f0",
+      "url": "https://github.com/ipetkov/crane/archive/d34be037e76a38deabf3b0e5605781e667f806f0.tar.gz",
+      "hash": "sha256-nyuiKlVSUR0uSPxoChkjRiOyr9zib9OAqIDFeCLYntU="
+    },
+    "den": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "denful",
+        "repo": "den"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "614dec5e4a8633adbc248d909e771a4c097b2380",
+      "url": "https://github.com/denful/den/archive/614dec5e4a8633adbc248d909e771a4c097b2380.tar.gz",
+      "hash": "sha256-xW8PusLOCgb519vA8LCmzI5U3NS48D/7d1Yj8Zi+/hk="
+    },
+    "disko": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "nix-community",
+        "repo": "disko"
+      },
+      "branch": "master",
+      "submodules": false,
+      "revision": "2e99380b326b8007a24c3ab27551a9de8c652e1c",
+      "url": "https://github.com/nix-community/disko/archive/2e99380b326b8007a24c3ab27551a9de8c652e1c.tar.gz",
+      "hash": "sha256-XwF3dhY89Ztg4EbR8qpMmMKSh+DkQxdv7xvbB/QtM/w="
+    },
+    "dw-proton": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "imaviso",
+        "repo": "dwproton-flake"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "4135dd4e6542f5590a4f8872c94903c1cdfc0953",
+      "url": "https://github.com/imaviso/dwproton-flake/archive/4135dd4e6542f5590a4f8872c94903c1cdfc0953.tar.gz",
+      "hash": "sha256-jKjzVJeULMMEMJreywQz8IyskBvec1S12oCen7k6zhM="
+    },
+    "fcitx5-lotus": {
+      "type": "GitRelease",
+      "repository": {
+        "type": "GitHub",
+        "owner": "LotusInputMethod",
+        "repo": "fcitx5-lotus"
+      },
+      "pre_releases": false,
+      "version_upper_bound": null,
+      "release_prefix": null,
+      "submodules": false,
+      "version": "v7.1.0",
+      "revision": "5e70230114bb95581e6d2b828ce4440125c5ed3d",
+      "url": "https://api.github.com/repos/LotusInputMethod/fcitx5-lotus/tarball/refs/tags/v7.1.0",
+      "hash": "sha256-p0I+qFVUXJNCxbnO1hh/+4uj/eVES4pt90D3qL2V14Y="
+    },
+    "firefox-gnome-theme": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "rafaelmardojai",
+        "repo": "firefox-gnome-theme"
+      },
+      "branch": "master",
+      "submodules": false,
+      "revision": "3df2f8e4ada03d45f98ddd8cdc7e818a20f9af6b",
+      "url": "https://github.com/rafaelmardojai/firefox-gnome-theme/archive/3df2f8e4ada03d45f98ddd8cdc7e818a20f9af6b.tar.gz",
+      "hash": "sha256-ASOzp9iZumxqkUZW3Ta2ElA0Xj2LDvLdviU5fm6rTlM="
+    },
+    "flake-compat": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "edolstra",
+        "repo": "flake-compat"
+      },
+      "branch": "master",
+      "submodules": false,
+      "revision": "5edf11c44bc78a0d334f6334cdaf7d60d732daab",
+      "url": "https://github.com/edolstra/flake-compat/archive/5edf11c44bc78a0d334f6334cdaf7d60d732daab.tar.gz",
+      "hash": "sha256-vNpUSpF5Nuw8xvDLj2KCwwksIbjua2LZCqhV1LNRDns="
+    },
+    "flake-file": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "denful",
+        "repo": "flake-file"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "14e9d8273253aaa23477b3b2ac039db6922f307a",
+      "url": "https://github.com/denful/flake-file/archive/14e9d8273253aaa23477b3b2ac039db6922f307a.tar.gz",
+      "hash": "sha256-AShOpvtpN9K0AfevWIlV6yjnL6Nb2tUsp4gjPVqs6t8="
+    },
+    "flake-parts": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "hercules-ci",
+        "repo": "flake-parts"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
+      "url": "https://github.com/hercules-ci/flake-parts/archive/63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc.tar.gz",
+      "hash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4="
+    },
+    "flake-utils": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "numtide",
+        "repo": "flake-utils"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "cd489559845d81f673a12885576016c65cbe9363",
+      "url": "https://github.com/numtide/flake-utils/archive/cd489559845d81f673a12885576016c65cbe9363.tar.gz",
+      "hash": "sha256-o7ey9gEilsxaifqJWnBDlYSKbNWYQYtKwDyXeZU2kaU="
+    },
+    "flake-utils-plus": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "gytis-ivaskevicius",
+        "repo": "flake-utils-plus"
+      },
+      "branch": "master",
+      "submodules": false,
+      "revision": "3542fe9126dc492e53ddd252bb0260fe035f2c0f",
+      "url": "https://github.com/gytis-ivaskevicius/flake-utils-plus/archive/3542fe9126dc492e53ddd252bb0260fe035f2c0f.tar.gz",
+      "hash": "sha256-fT4ppWeCJ0uR300EH3i7kmgRZnAVxrH+XtK09jQWihk="
+    },
+    "fromYaml": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "SenchoPens",
+        "repo": "fromYaml"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "106af9e2f715e2d828df706c386a685698f3223b",
+      "url": "https://github.com/SenchoPens/fromYaml/archive/106af9e2f715e2d828df706c386a685698f3223b.tar.gz",
+      "hash": "sha256-lq95WydhbUTWig/JpqiB7oViTcHFP8Lv41IGtayokA8="
+    },
+    "gnome-shell": {
+      "type": "GitRelease",
+      "repository": {
+        "type": "GitLab",
+        "repo_path": "GNOME/gnome-shell",
+        "server": "https://gitlab.gnome.org/"
+      },
+      "pre_releases": false,
+      "version_upper_bound": null,
+      "release_prefix": null,
+      "submodules": false,
+      "version": "50.1",
+      "revision": "a1d76ce2f19fa753bb75778db52a5d946d9823b9",
+      "url": "https://gitlab.gnome.org/api/v4/projects/GNOME%2Fgnome-shell/repository/archive.tar.gz?sha=50.1",
+      "hash": "sha256-RJFlFW8GiMei6oqUGrMkGEvVqOH8U7Q8abc1yK4VKD8="
+    },
+    "gradient": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "wavelens",
+        "repo": "gradient"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "5c74784e1b1c83cb5b8fae3231529b02a155e71b",
+      "url": "https://github.com/wavelens/gradient/archive/5c74784e1b1c83cb5b8fae3231529b02a155e71b.tar.gz",
+      "hash": "sha256-dkDbqF1P+wVAIcxWNudgsq5zFg2yHsbkbvxnFqasnp4="
+    },
+    "gruvbox-wallpapers": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "AngelJumbo",
+        "repo": "gruvbox-wallpapers"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "4975e050e2d1ef21a999a77e2416879b7b3b4cf5",
+      "url": "https://github.com/AngelJumbo/gruvbox-wallpapers/archive/4975e050e2d1ef21a999a77e2416879b7b3b4cf5.tar.gz",
+      "hash": "sha256-7TolE/gH6G+fE67bsemVjptA/o9C2WIWbRyP5z+nKZ4="
+    },
+    "helium": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "oxcl",
+        "repo": "nix-flake-helium-browser"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "9db24f88937943a467cf628b225264df0947555b",
+      "url": "https://github.com/oxcl/nix-flake-helium-browser/archive/9db24f88937943a467cf628b225264df0947555b.tar.gz",
+      "hash": "sha256-gfy0WLkhKqyWZ35ar75zTik7xpjmbXxo1ZGZ1Xa2Rjk="
+    },
+    "herdr-nix": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "herdrdev",
+        "repo": "herdr-nix"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "602c88543e53f33273ea913b774dfea0a812ac12",
+      "url": "https://github.com/herdrdev/herdr-nix/archive/602c88543e53f33273ea913b774dfea0a812ac12.tar.gz",
+      "hash": "sha256-o4QvYScvUHcOtYw3kFX5Tc+BG51kmyvHahIKZDERNG0="
+    },
+    "home-manager": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "nix-community",
+        "repo": "home-manager"
+      },
+      "branch": "master",
+      "submodules": false,
+      "revision": "b6cc56a63aff4bbf35f9b147820d3ff55a4acdce",
+      "url": "https://github.com/nix-community/home-manager/archive/b6cc56a63aff4bbf35f9b147820d3ff55a4acdce.tar.gz",
+      "hash": "sha256-yM6W4sQ/zq3zhPxuGWHf+3YWEmdH2kLDiOzrBLToFt4="
+    },
+    "import-tree": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "denful",
+        "repo": "import-tree"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "eb1b52eaecc57f7c136d07ae8a93e724dfecac46",
+      "url": "https://github.com/denful/import-tree/archive/eb1b52eaecc57f7c136d07ae8a93e724dfecac46.tar.gz",
+      "hash": "sha256-ljEMTXP/rH0tOvDzc9gzwww6KcHRPRnEHzd9lK48V7s="
+    },
+    "ironbar": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "JakeStanger",
+        "repo": "ironbar"
+      },
+      "branch": "master",
+      "submodules": false,
+      "revision": "e2ba4134d6f9377978ccbd94dd560d0ba8b88031",
+      "url": "https://github.com/JakeStanger/ironbar/archive/e2ba4134d6f9377978ccbd94dd560d0ba8b88031.tar.gz",
+      "hash": "sha256-gvD/I1dm8uaPWjL1d2xDL7GPAMMHzuA28n1RIVeb0Xk="
+    },
+    "mini-nvim": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "nvim-mini",
+        "repo": "mini.nvim"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "017e1379c5a2670f4556de5354c2b8598976cb5e",
+      "url": "https://github.com/nvim-mini/mini.nvim/archive/017e1379c5a2670f4556de5354c2b8598976cb5e.tar.gz",
+      "hash": "sha256-2/1tUmYmMz2J0dxLU9Hw7RQ/63AMxOvd4wv8armKWU0="
+    },
+    "mnw": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "Gerg-L",
+        "repo": "mnw"
+      },
+      "branch": "master",
+      "submodules": false,
+      "revision": "a582dbedf7c8ec7effa6939ac5bdd23b27267d1b",
+      "url": "https://github.com/Gerg-L/mnw/archive/a582dbedf7c8ec7effa6939ac5bdd23b27267d1b.tar.gz",
+      "hash": "sha256-6IWPAMEotKY/nQvs1kU6qwMwCXTeW5HlOhw2RwFHFdI="
+    },
+    "msi-tui": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "hoanhxlyn",
+        "repo": "msi-tui"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "a03df74307d3f5d7abf2c4dd11bc1fd7989eb7bd",
+      "url": "https://github.com/hoanhxlyn/msi-tui/archive/a03df74307d3f5d7abf2c4dd11bc1fd7989eb7bd.tar.gz",
+      "hash": "sha256-v0DPPUacSCfdGsdW+XHZ/iJXLpJJ8YBRPKdpLAsLoAs="
+    },
+    "niri": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "epireyn",
+        "repo": "niri-flake"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "451a3dd814308ef61b5e269599a1d28648d1fcfb",
+      "url": "https://github.com/epireyn/niri-flake/archive/451a3dd814308ef61b5e269599a1d28648d1fcfb.tar.gz",
+      "hash": "sha256-h8tJr31z13h11NfgP7vgi1nL0iLGle7uZEeGMFEM3AI="
+    },
+    "niri-stable": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "niri-wm",
+        "repo": "niri"
+      },
+      "branch": "master",
+      "submodules": false,
+      "revision": "8ed0da44d974c32c6877d2f4630c314da0717ecb",
+      "url": "https://github.com/niri-wm/niri/archive/8ed0da44d974c32c6877d2f4630c314da0717ecb.tar.gz",
+      "hash": "sha256-ehSMsSpE+0k8r+2Vseu8kangsYxToZv3vinynsDp9zs="
+    },
+    "niri-unstable": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "niri-wm",
+        "repo": "niri"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "d6754e6ceac9fcbb19c7fd573799d457400b2a3e",
+      "url": "https://github.com/niri-wm/niri/archive/d6754e6ceac9fcbb19c7fd573799d457400b2a3e.tar.gz",
+      "hash": "sha256-SQlTKDWJL3cQd9TWQCt2bkCI8V8WsCnc9tdD/CWl3ao="
+    },
+    "nixos-wsl": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "nix-community",
+        "repo": "NixOS-WSL"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "b0fdca8b1dd85a060ac50b562b50bfc14257b12a",
+      "url": "https://github.com/nix-community/NixOS-WSL/archive/b0fdca8b1dd85a060ac50b562b50bfc14257b12a.tar.gz",
+      "hash": "sha256-Q2lhufIeUwQ0gkmn0dGq5lFa8M0N1G5fwSHHD6ZSsww="
+    },
+    "nixpkgs": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "NixOS",
+        "repo": "nixpkgs"
+      },
+      "branch": "master",
+      "submodules": false,
+      "revision": "1e69be93f90631933f1b6cb823bc985c152d2575",
+      "url": "https://github.com/NixOS/nixpkgs/archive/1e69be93f90631933f1b6cb823bc985c152d2575.tar.gz",
+      "hash": "sha256-HMxPvn+E8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A=",
+      "frozen": true
+    },
+    "nixpkgs-stable": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "NixOS",
+        "repo": "nixpkgs"
+      },
+      "branch": "nixos-26.11",
+      "submodules": false,
+      "revision": "a70507a5bf7d2cf17e49402ec3da4471a4d2867d",
+      "url": "https://github.com/NixOS/nixpkgs/archive/a70507a5bf7d2cf17e49402ec3da4471a4d2867d.tar.gz",
+      "hash": "sha256-87L3IbZXHiTMm++tTFFuX8MmiGxnsxYRj16TOZ4z6iw="
+    },
+    "noctalia": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "noctalia-dev",
+        "repo": "noctalia-shell"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "75567806512148785942533c525e9a6f11d6ee3b",
+      "url": "https://github.com/noctalia-dev/noctalia-shell/archive/75567806512148785942533c525e9a6f11d6ee3b.tar.gz",
+      "hash": "sha256-IZGtjjYusNZOTJduSlwYMMcNYdF+Z9QtldmZjiyylVE="
+    },
+    "noctalia-greeter": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "noctalia-dev",
+        "repo": "noctalia-greeter"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "35e91145e3b5fe349024d955d279f7dfa859550c",
+      "url": "https://github.com/noctalia-dev/noctalia-greeter/archive/35e91145e3b5fe349024d955d279f7dfa859550c.tar.gz",
+      "hash": "sha256-W7EixTe7GptqMV0+faLXO8KCK8kzVmZEnQqRf5jWvcY="
+    },
+    "nur": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "nix-community",
+        "repo": "NUR"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "dc6b97be5b70356bb2b654eec81281a29abaccfb",
+      "url": "https://github.com/nix-community/NUR/archive/dc6b97be5b70356bb2b654eec81281a29abaccfb.tar.gz",
+      "hash": "sha256-62vicTLXa/F7NC4QzyWRlJJXEeepFHwkj6iJ8cl2V0U="
+    },
+    "nvf": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "notashelf",
+        "repo": "nvf"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "eddbe3036b445226e258c069a79312fe4635b6f6",
+      "url": "https://github.com/notashelf/nvf/archive/eddbe3036b445226e258c069a79312fe4635b6f6.tar.gz",
+      "hash": "sha256-/PgaLvJ+pQE1vzpFeGuCKaWp3Q4vJSiclBrtifpPiHc="
+    },
+    "nwm": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "BirdeeHub",
+        "repo": "nix-wrapper-modules"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "7689a824420d36f24e1c1c444951486f3cbd14ef",
+      "url": "https://github.com/BirdeeHub/nix-wrapper-modules/archive/7689a824420d36f24e1c1c444951486f3cbd14ef.tar.gz",
+      "hash": "sha256-bdUSluiFW641w+kz+KPA7kbCQJuRvoRh4zcdx2WLr+4="
+    },
+    "official-plugins": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "noctalia-dev",
+        "repo": "official-plugins"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "0f2a361af7d3e9fc3f7c23215ac7df2cfbcf9196",
+      "url": "https://github.com/noctalia-dev/official-plugins/archive/0f2a361af7d3e9fc3f7c23215ac7df2cfbcf9196.tar.gz",
+      "hash": "sha256-YusIGAgoCIaLmRJ54q4bW4uJXnNrUALJ0D95wdgw9Hw="
+    },
+    "omp-yazi": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "saumyajyoti",
+        "repo": "omp.yazi"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "32ae96c8da930641ee81c32f76b2d7452ba6c8d9",
+      "url": "https://github.com/saumyajyoti/omp.yazi/archive/32ae96c8da930641ee81c32f76b2d7452ba6c8d9.tar.gz",
+      "hash": "sha256-jawTDIMHIu6YYWcKy9TOuk37yiRcHZ+IhZcdNLE/2VU="
+    },
+    "rust-overlay": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "oxalica",
+        "repo": "rust-overlay"
+      },
+      "branch": "master",
+      "submodules": false,
+      "revision": "88bc42d9c5909c2ef279c8231f6f128805dae3a8",
+      "url": "https://github.com/oxalica/rust-overlay/archive/88bc42d9c5909c2ef279c8231f6f128805dae3a8.tar.gz",
+      "hash": "sha256-oU9IMC79Amgv5Jl6PtP6srMdS56c/ApC9rKzVBIEIxg="
+    },
+    "shark-nix": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "hoanhxlyn",
+        "repo": "shark-nix"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "0b95068c9bb01880d6afeb9ae147c62edcb20b44",
+      "url": "https://github.com/hoanhxlyn/shark-nix/archive/0b95068c9bb01880d6afeb9ae147c62edcb20b44.tar.gz",
+      "hash": "sha256-olsMZ/NaKDXcttQo+8iJ4vf152svGptlim7vTqAO/HQ="
+    },
+    "snowfall-lib": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "snowfallorg",
+        "repo": "lib"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "6ee3542cb459ca4b038cfe50ceb8797f05cdabad",
+      "url": "https://github.com/snowfallorg/lib/archive/6ee3542cb459ca4b038cfe50ceb8797f05cdabad.tar.gz",
+      "hash": "sha256-4R5WV74NHhPk21ctoPmjL7nQ6txDnoBLwSWULvIw0TY="
+    },
+    "sops-nix": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "Mic92",
+        "repo": "sops-nix"
+      },
+      "branch": "master",
+      "submodules": false,
+      "revision": "031cadb3ecf121a36c6808fd920bc7475e4215e7",
+      "url": "https://github.com/Mic92/sops-nix/archive/031cadb3ecf121a36c6808fd920bc7475e4215e7.tar.gz",
+      "hash": "sha256-aE8NIdGrZ/b9c6htSyYU7kl9tEXyLayCduCYMewX1Yw="
+    },
+    "stylix": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "nix-community",
+        "repo": "stylix"
+      },
+      "branch": "master",
+      "submodules": false,
+      "revision": "a8619dc492ca595b21330e3b0b0ff2bc6fe1a5a8",
+      "url": "https://github.com/nix-community/stylix/archive/a8619dc492ca595b21330e3b0b0ff2bc6fe1a5a8.tar.gz",
+      "hash": "sha256-zd/L+cAfFntSCH21UnCclwcpSAkP8e6x6fn4SF0v+38="
+    },
+    "systems": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "nix-systems",
+        "repo": "default"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "d36eeed142f88b5a636f2e3856a53c61654cf29b",
+      "url": "https://github.com/nix-systems/default/archive/d36eeed142f88b5a636f2e3856a53c61654cf29b.tar.gz",
+      "hash": "sha256-uuanbkFk8a313Zfrxdcz8Us/yQtaxNnKJtX8v0ZPpd8="
+    },
+    "tinted-kitty": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "tinted-theming",
+        "repo": "tinted-kitty"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "de6f888497f2c6b2279361bfc790f164bfd0f3fa",
+      "url": "https://github.com/tinted-theming/tinted-kitty/archive/de6f888497f2c6b2279361bfc790f164bfd0f3fa.tar.gz",
+      "hash": "sha256-4KtB+FiUzIeK/4aHCKce3V9HwRvYaxX+F1edUrfgzb8="
+    },
+    "tinted-schemes": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "tinted-theming",
+        "repo": "schemes"
+      },
+      "branch": "spec-0.11",
+      "submodules": false,
+      "revision": "6f92e2d42f1ecff784a7a7b2e1dc9da00a97b8b6",
+      "url": "https://github.com/tinted-theming/schemes/archive/6f92e2d42f1ecff784a7a7b2e1dc9da00a97b8b6.tar.gz",
+      "hash": "sha256-aN2/dKjE+lLJN/2z+igmUU17+df9ayfnqeqQqQsw80E="
+    },
+    "tinted-tmux": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "tinted-theming",
+        "repo": "tinted-tmux"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "8a1a4f8c850b3645764c14eb53c4c678124d1d02",
+      "url": "https://github.com/tinted-theming/tinted-tmux/archive/8a1a4f8c850b3645764c14eb53c4c678124d1d02.tar.gz",
+      "hash": "sha256-RroVRu2cDq6oKkz+Wh4eAhI05M2erlzCaG4jh64CrCQ="
+    },
+    "tinted-zed": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "tinted-theming",
+        "repo": "base16-zed"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "bda409af11bb9518e8934646378143f7f383f2e0",
+      "url": "https://github.com/tinted-theming/base16-zed/archive/bda409af11bb9518e8934646378143f7f383f2e0.tar.gz",
+      "hash": "sha256-b+aa7GWk+9UWMUNNZkH9jXbVfVAlon5dc9ScoRbCwSw="
+    },
+    "tokyonight-wallpapers": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "hoanhxlyn",
+        "repo": "tokyonight-wallpapers"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "708fd1cbbc24cdd93ffc0ac541305a18578e38aa",
+      "url": "https://github.com/hoanhxlyn/tokyonight-wallpapers/archive/708fd1cbbc24cdd93ffc0ac541305a18578e38aa.tar.gz",
+      "hash": "sha256-1yi9e2jLQTESx8XVJzHXl5Hb9aJ0j/S6N8hGZQOY94c="
+    },
+    "walls-catppuccin-mocha": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "hoanhxlyn",
+        "repo": "walls-catppuccin-mocha"
+      },
+      "branch": "master",
+      "submodules": false,
+      "revision": "5f46aa70515a2453974a497d954941fdd378a5ce",
+      "url": "https://github.com/hoanhxlyn/walls-catppuccin-mocha/archive/5f46aa70515a2453974a497d954941fdd378a5ce.tar.gz",
+      "hash": "sha256-okQhmA2jOfRh/XJ+5CY5qbm/iQzmRqymHeVFSOKGbXc="
+    },
+    "waycalix": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "hoanhxlyn",
+        "repo": "waycalix"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "2b10bf50e92ab65886d9345732b1014b08ec8d31",
+      "url": "https://github.com/hoanhxlyn/waycalix/archive/2b10bf50e92ab65886d9345732b1014b08ec8d31.tar.gz",
+      "hash": "sha256-UFvZVyWpe+rcRr2m4yi9wSJaiQ37zUyovb7jYHxp+hE="
+    },
+    "with-inputs": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "denful",
+        "repo": "with-inputs"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "7c09a78e2b52d7842fb6bc6ff7fe9a83834a59b2",
+      "url": "https://github.com/denful/with-inputs/archive/7c09a78e2b52d7842fb6bc6ff7fe9a83834a59b2.tar.gz",
+      "hash": "sha256-I779d5t/5NmwtjAAxutoONjD9xG1Rn6IPl+BfbWYIDY="
+    },
+    "xwayland-satellite-stable": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "Supreeeme",
+        "repo": "xwayland-satellite"
+      },
+      "branch": "master",
+      "submodules": false,
+      "revision": "b83eab900644e4c7c77982ce3d44cb490f0c5e1d",
+      "url": "https://github.com/Supreeeme/xwayland-satellite/archive/b83eab900644e4c7c77982ce3d44cb490f0c5e1d.tar.gz",
+      "hash": "sha256-eFEjCCniMCKeWU0PcZNv+tDYe08SLFPjRplyPY8OFt4="
+    },
+    "xwayland-satellite-unstable": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "Supreeeme",
+        "repo": "xwayland-satellite"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "024fb12d91dea0910ab86b8b587e8f61be99231d",
+      "url": "https://github.com/Supreeeme/xwayland-satellite/archive/024fb12d91dea0910ab86b8b587e8f61be99231d.tar.gz",
+      "hash": "sha256-NEM0hh36LeO4aCwId1ImXkFNyww7MeBv8WG5YzN7/88="
+    },
+    "zen-browser": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "0xc000022070",
+        "repo": "zen-browser-flake"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "72a8b125a9551521244c01efec3221317a69d547",
+      "url": "https://github.com/0xc000022070/zen-browser-flake/archive/72a8b125a9551521244c01efec3221317a69d547.tar.gz",
+      "hash": "sha256-ODE9PQIaE2KmUnwSHdSBvgU0Ow+b4/1gejTG3JyFlqM="
+    }
+  },
+  "version": 8
+}

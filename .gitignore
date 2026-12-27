@@ -2,6 +2,7 @@ result
 .claude/*
 .direnv/
 *.qcow2
+flake.lock
 /.*code/*
 !/.*code/skills
 !/.*code/taste

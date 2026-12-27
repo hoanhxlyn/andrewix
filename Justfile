@@ -15,7 +15,7 @@ fmt:
 [group('validate')]
 lint:
   statix check
-  deadnix --no-underscore --fail
+  deadnix --no-underscore --fail --exclude npins/
   just comments
 
 # Reject invented comment markers: use TODO:/NOTE:/README: (AGENTS.md)
@@ -72,6 +72,33 @@ homelab-vacuum:
 [group('nixos')]
 update *args:
   fish --no-config scripts/update.fish {{ args }}
+
+# Preview pin drift without writing the lock
+[group('nixos')]
+look:
+  npins update --dry-run
+
+# Hold a pin at its current rev (npins update skips it)
+[group('nixos')]
+freeze p:
+  npins freeze {{ p }}
+
+# Release a pin held by `just freeze`
+[group('nixos')]
+unfreeze p:
+  npins unfreeze {{ p }}
+
+# Show current pins without evaluating
+[group('nixos')]
+pins:
+  npins show
+
+# Sync npins/ with flake-file.inputs. rm first: with a stray flake.lock on
+# disk, write-lock dispatches to write-flake and clobbers the hand-owned shim.
+[group('nixos')]
+lock:
+  rm -f flake.lock
+  nix run .#write-lock
 
 # System-wide GC, delete old gens
 [group('nixos')]

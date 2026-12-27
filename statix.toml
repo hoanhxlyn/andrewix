@@ -1,2 +1,2 @@
 disabled = ["repeated_keys"]
-ignore = [".direnv"]
+ignore = [".direnv", "npins"]

@@ -9,6 +9,7 @@
   core.services.gradient = {
     nixos = {
       config,
+      lib,
       pkgs,
       ...
     }: {
@@ -133,7 +134,9 @@
       nix.gc.options = "--delete-older-than 14d";
       # nofail would otherwise let tmpfiles create /data/gradient on the root
       # SSD and Gradient keep writing there without any error.
-      systemd.services.gradient-server.unitConfig.RequiresMountsFor = "/data";
+      # gradient's own module now sets RequiresMountsFor = "/data/gradient";
+      # force the wider /data so both old (floor) and new gradient revs merge
+      systemd.services.gradient-server.unitConfig.RequiresMountsFor = lib.mkForce "/data";
     };
   };
 }
