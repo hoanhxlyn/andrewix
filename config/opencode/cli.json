@@ -4,7 +4,6 @@
     "name": "stylix"
   },
   "plugins": [
-    "opencode-plugin-usage",
     "opencode-ghost"
   ],
   "animations": true,
