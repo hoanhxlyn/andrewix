@@ -150,8 +150,7 @@
       "version": "v7.1.0",
       "revision": "5e70230114bb95581e6d2b828ce4440125c5ed3d",
       "url": "https://api.github.com/repos/LotusInputMethod/fcitx5-lotus/tarball/refs/tags/v7.1.0",
-      "hash": "sha256-p0I+qFVUXJNCxbnO1hh/+4uj/eVES4pt90D3qL2V14Y=",
-      "frozen": true
+      "hash": "sha256-p0I+qFVUXJNCxbnO1hh/+4uj/eVES4pt90D3qL2V14Y="
     },
     "firefox-gnome-theme": {
       "type": "Git",
@@ -258,8 +257,7 @@
       "version": "50.1",
       "revision": "a1d76ce2f19fa753bb75778db52a5d946d9823b9",
       "url": "https://gitlab.gnome.org/api/v4/projects/GNOME%2Fgnome-shell/repository/archive.tar.gz?sha=50.1",
-      "hash": "sha256-RJFlFW8GiMei6oqUGrMkGEvVqOH8U7Q8abc1yK4VKD8=",
-      "frozen": true
+      "hash": "sha256-RJFlFW8GiMei6oqUGrMkGEvVqOH8U7Q8abc1yK4VKD8="
     },
     "gradient": {
       "type": "Git",
@@ -415,8 +413,7 @@
       "submodules": false,
       "revision": "8ed0da44d974c32c6877d2f4630c314da0717ecb",
       "url": "https://github.com/niri-wm/niri/archive/8ed0da44d974c32c6877d2f4630c314da0717ecb.tar.gz",
-      "hash": "sha256-ehSMsSpE+0k8r+2Vseu8kangsYxToZv3vinynsDp9zs=",
-      "frozen": true
+      "hash": "sha256-ehSMsSpE+0k8r+2Vseu8kangsYxToZv3vinynsDp9zs="
     },
     "niri-unstable": {
       "type": "Git",
@@ -664,8 +661,7 @@
       "submodules": false,
       "revision": "6f92e2d42f1ecff784a7a7b2e1dc9da00a97b8b6",
       "url": "https://github.com/tinted-theming/schemes/archive/6f92e2d42f1ecff784a7a7b2e1dc9da00a97b8b6.tar.gz",
-      "hash": "sha256-aN2/dKjE+lLJN/2z+igmUU17+df9ayfnqeqQqQsw80E=",
-      "frozen": true
+      "hash": "sha256-aN2/dKjE+lLJN/2z+igmUU17+df9ayfnqeqQqQsw80E="
     },
     "tinted-tmux": {
       "type": "Git",
@@ -756,8 +752,7 @@
       "submodules": false,
       "revision": "b83eab900644e4c7c77982ce3d44cb490f0c5e1d",
       "url": "https://github.com/Supreeeme/xwayland-satellite/archive/b83eab900644e4c7c77982ce3d44cb490f0c5e1d.tar.gz",
-      "hash": "sha256-eFEjCCniMCKeWU0PcZNv+tDYe08SLFPjRplyPY8OFt4=",
-      "frozen": true
+      "hash": "sha256-eFEjCCniMCKeWU0PcZNv+tDYe08SLFPjRplyPY8OFt4="
     },
     "xwayland-satellite-unstable": {
       "type": "Git",
