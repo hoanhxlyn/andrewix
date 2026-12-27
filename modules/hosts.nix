@@ -21,7 +21,6 @@
     };
     msi-gf63 = mkHost {
       chassis = "laptop";
-      defaults.terminal = "rio";
       appearance = {
         scheme = "catppuccin-macchiato"; # base16-schemes name
         wallpaper = {
@@ -81,7 +80,6 @@
     home-pc = mkHost {
       wm = "noctalia";
       login = "noctalia-greeter";
-      defaults.terminal = "rio";
       appearance = {
         scheme = "gruvbox-material-dark-medium"; # base16-schemes name
         wallpaper = {
@@ -133,7 +131,7 @@
     work-wsl = mkHost {
       is-workstation = false;
       windowsName = "andrew.nguyen1";
-      profiles.andrew.git.email = "andrew.nguyen1@techvify.com.vn";
+      profiles.andrew.git.email = "andrew.nguyen1@techvify.com";
     };
   };
 in {

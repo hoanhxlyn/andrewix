@@ -10,7 +10,7 @@
   locale.time = "en_US.UTF-8";
   # Default applications
   defaults.browser = "zen";
-  defaults.terminal = "kitty";
+  defaults.terminal = "rio";
   defaults.shell = "fish";
   # Per-user data, exposed to aspects as `user.<key>`; typed in modules/schema.nix.
   profiles.andrew.displayName = "Andrew Nguyen";
@@ -45,8 +45,8 @@
       mono.name = "CaskaydiaCove Nerd Font";
       sans.pkg = "noto-fonts";
       sans.name = "Noto Sans";
-      emoji.pkg = "noto-fonts-monochrome-emoji";
-      emoji.name = "Noto Emoji";
+      emoji.pkg = "noto-fonts-color-emoji";
+      emoji.name = "Noto Color Emoji";
     };
     opacity = 0.8;
     # local (config/background/<path>) | gruvbox (AngelJumbo/gruvbox-wallpapers, <path> in repo)
