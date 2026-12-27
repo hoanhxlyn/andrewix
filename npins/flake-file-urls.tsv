@@ -39,6 +39,7 @@ noctalia-greeter	github:noctalia-dev/noctalia-greeter
 nur	github:nix-community/NUR
 nvf	github:notashelf/nvf
 nwm	github:BirdeeHub/nix-wrapper-modules
+official-plugins	github:noctalia-dev/official-plugins
 omp-yazi	github:saumyajyoti/omp.yazi
 rust-overlay	github:oxalica/rust-overlay
 shark-nix	github:hoanhxlyn/shark-nix
