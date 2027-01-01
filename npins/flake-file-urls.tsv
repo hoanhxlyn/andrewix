@@ -9,7 +9,6 @@ crane	github:ipetkov/crane
 den	github:denful/den
 disko	github:nix-community/disko
 dw-proton	github:imaviso/dwproton-flake
-fcitx5-lotus	github:LotusInputMethod/fcitx5-lotus/v7.1.0
 firefox-gnome-theme	github:rafaelmardojai/firefox-gnome-theme
 flake-compat	github:edolstra/flake-compat
 flake-file	github:denful/flake-file

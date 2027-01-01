@@ -1,19 +1,4 @@
 {
-  inputs,
-  self,
-  ...
-}: let
-  version = "7.1.0";
-  # NOTE: pkgs.fcitx5-lotus is 6.1.1 (Qt Widgets GUI); 7.x is the upstream QML
-  # settings GUI — drop this vendored build once nixpkgs catches up. Bump
-  # `version` below, then `nix run .#write-lock
-  # fcitx5-lotus` — the lock records the source hash itself, nothing to paste.
-  lotusPkg = import "${self}/modules/core/locale/_lotus.nix";
-in {
-  flake-file.inputs.fcitx5-lotus = {
-    url = "github:LotusInputMethod/fcitx5-lotus/v${version}";
-    flake = false;
-  };
   core.locale.i18n = {
     nixos = {
       pkgs,
@@ -21,12 +6,7 @@ in {
       host,
       user,
       ...
-    }: let
-      lotus = pkgs.callPackage lotusPkg {
-        src = inputs.fcitx5-lotus;
-        inherit version;
-      };
-    in {
+    }: {
       i18n.defaultLocale = host.locale.lang;
       i18n.extraLocaleSettings = {
         LC_ADDRESS = host.locale.formats;
@@ -44,8 +24,8 @@ in {
         isSystemUser = true;
         group = "input";
       };
-      services.udev.packages = lib.mkIf (!host.wsl.enable) [lotus];
-      systemd.packages = lib.mkIf (!host.wsl.enable) [lotus];
+      services.udev.packages = lib.mkIf (!host.wsl.enable) [pkgs.fcitx5-lotus];
+      systemd.packages = lib.mkIf (!host.wsl.enable) [pkgs.fcitx5-lotus];
       systemd.targets.multi-user.wants = lib.mkIf (!host.wsl.enable) [
         "fcitx5-lotus-server@${user.userName}.service"
       ];
@@ -54,18 +34,13 @@ in {
       pkgs,
       host,
       ...
-    }: let
-      lotus = pkgs.callPackage lotusPkg {
-        src = inputs.fcitx5-lotus;
-        inherit version;
-      };
-    in {
+    }: {
       stylix.targets.fcitx5.colors.enable = false;
       i18n.inputMethod = {
         enable = true;
         type = "fcitx5";
         fcitx5.addons = with pkgs; [
-          lotus
+          fcitx5-lotus
           fcitx5-gtk
           # kdePackages.fcitx5-qt
         ];
