@@ -7,6 +7,29 @@ Personal NixOS and Home Manager configuration for five hosts: three physical mac
 (`home-wsl`, `work-wsl`). It is built with flake-parts and the
 [den](https://github.com/denful/den) dendritic framework.
 
+## Screenshots
+
+Captured from `just vm` for each installable host: login greeter, desktop, and the configured
+terminal (`rio`) with `fastfetch`.
+
+### `asus-rog-gl552vx`
+
+| Login (`ly`)                                                                                       | Desktop (`niri`)                                                                                   | Terminal (`rio`)                                                                                         |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| [![Login](screenshots/asus-rog-gl552vx-login.png)](screenshots/asus-rog-gl552vx-login.png)         | [![Desktop](screenshots/asus-rog-gl552vx-desktop.png)](screenshots/asus-rog-gl552vx-desktop.png)   | [![Terminal](screenshots/asus-rog-gl552vx-terminal.png)](screenshots/asus-rog-gl552vx-terminal.png)     |
+
+### `home-pc`
+
+| Login (`noctalia-greeter`)                                                                          | Desktop (`niri`)                                                                          | Terminal (`rio`)                                                                           |
+| --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| [![Login](screenshots/home-pc-login.png)](screenshots/home-pc-login.png)                            | [![Desktop](screenshots/home-pc-desktop.png)](screenshots/home-pc-desktop.png)            | [![Terminal](screenshots/home-pc-terminal.png)](screenshots/home-pc-terminal.png)          |
+
+### `msi-gf63`
+
+| Login (`cosmic-greeter`)                                                                            | Desktop (`cosmic`)                                                                          | Terminal (`rio`)                                                                            |
+| --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| [![Login](screenshots/msi-gf63-login.png)](screenshots/msi-gf63-login.png)                           | [![Desktop](screenshots/msi-gf63-desktop.png)](screenshots/msi-gf63-desktop.png)             | [![Terminal](screenshots/msi-gf63-terminal.png)](screenshots/msi-gf63-terminal.png)         |
+
 ## Guide
 
 Day to day, run these from the repo root. The host defaults to `hostname -s`.
