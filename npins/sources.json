@@ -136,22 +136,6 @@
       "url": "https://github.com/imaviso/dwproton-flake/archive/4135dd4e6542f5590a4f8872c94903c1cdfc0953.tar.gz",
       "hash": "sha256-jKjzVJeULMMEMJreywQz8IyskBvec1S12oCen7k6zhM="
     },
-    "fcitx5-lotus": {
-      "type": "GitRelease",
-      "repository": {
-        "type": "GitHub",
-        "owner": "LotusInputMethod",
-        "repo": "fcitx5-lotus"
-      },
-      "pre_releases": false,
-      "version_upper_bound": null,
-      "release_prefix": null,
-      "submodules": false,
-      "version": "v7.2.0",
-      "revision": "58eff19429c9e4b2a887ab82d125e99fd16fbb06",
-      "url": "https://api.github.com/repos/LotusInputMethod/fcitx5-lotus/tarball/refs/tags/v7.2.0",
-      "hash": "sha256-vEnsGEh5xfU8VO2kR1G1dlsU58H2sLF/gfPb9kYIxMM="
-    },
     "firefox-gnome-theme": {
       "type": "Git",
       "repository": {
@@ -452,10 +436,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "1e69be93f90631933f1b6cb823bc985c152d2575",
-      "url": "https://github.com/NixOS/nixpkgs/archive/1e69be93f90631933f1b6cb823bc985c152d2575.tar.gz",
-      "hash": "sha256-HMxPvn+E8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A=",
-      "frozen": true
+      "revision": "3c91ab8350057d46a4b8ed1d93e98d5c44552484",
+      "url": "https://github.com/NixOS/nixpkgs/archive/3c91ab8350057d46a4b8ed1d93e98d5c44552484.tar.gz",
+      "hash": "sha256-aUZuOIpX+PrAv3khX9Ulc9NuJSbx+BcXUKZdh9Gb8Pw="
     },
     "nixpkgs-stable": {
       "type": "Git",

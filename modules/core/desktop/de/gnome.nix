@@ -39,6 +39,7 @@
         # which owns the tray icon.
         "org/gnome/shell".enabled-extensions = [
           "appindicatorsupport@rgcjonas.gmail.com"
+          "blur-my-shell@aunetx"
           "dash-to-panel@jderose9.github.com"
           "user-theme@gnome-shell-extensions.gcampax.github.com"
         ];
@@ -73,9 +74,10 @@
         simple-scan
       ];
       environment.systemPackages = with pkgs; [
-        # dash-to-panel 74 supports GNOME 51; blur-my-shell and essential-tweaks
-        # stay out until upstream ships a 51 build.
+        # dash-to-panel 74 supports GNOME 51; essential-tweaks
+        # stays out until upstream ships a 51 build.
         gnomeExtensions.appindicator
+        gnomeExtensions.blur-my-shell
         gnomeExtensions.dash-to-panel
         gnome-tweaks
       ];
